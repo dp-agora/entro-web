@@ -2,14 +2,8 @@
  * B2B SAAS SOLUTIONS PAGE
  * Route: /solutions/b2b-saas/
  * 
- * Purpose: Vertical landing page for B2B SaaS companies
- * Primary CTA: Pre-signup (stronger push)
- * Secondary CTA: Book a Discovery Call (visible but secondary)
- * 
- * SEO Requirements:
- * - Content depth: 800-1500 words
- * - Internal links: ≥8 to/from methodology, services, other solutions
- * - Supports topic cluster: SEO/AEO for B2B SaaS
+ * Vertical landing page for B2B SaaS companies
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
@@ -21,7 +15,6 @@ import {
     ChartPlaceholder,
     BeforeAfterCard,
     CaseFramework,
-    AuditOutputPreview,
     InternalLinkPlaceholder,
     CTAPlaceholder,
     ContentPlaceholder,
@@ -46,16 +39,16 @@ export default function B2BSaaSPage() {
             </div>
 
             {/* Hero */}
-            <section className="section-padding-sm">
+            <section className="section-padding-sm bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="max-w-3xl">
-                        <span className="text-sm font-medium text-entro-green uppercase tracking-wider mb-4 block">
+                        <span className="text-xs font-semibold text-entro-primary-action uppercase tracking-wider mb-4 block">
                             Solutions
                         </span>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-off-white mb-6">
                             SEO & AEO for B2B SaaS
                         </h1>
-                        <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400 mb-8">
+                        <p className="text-xl text-entro-light-neutral/80 mb-10 leading-relaxed">
                             Enterprise organic growth strategies designed for B2B software companies. Convert search visibility into qualified demos, trials, and enterprise pipeline.
                         </p>
                         <div className="flex flex-wrap gap-4">
@@ -70,8 +63,8 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* SaaS-Specific Metrics */}
-            <section className="section-padding-sm border-b border-border">
+            {/* Metrics */}
+            <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
                 <div className="container-wide">
                     <div className="grid-4">
                         <MetricBlock label="Avg. Demo Lift" value="287" unit="%" delta="from organic" />
@@ -82,18 +75,18 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* SaaS SEO Challenges */}
-            <section className="section-padding">
+            {/* SaaS SEO Challenges - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-narrow">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                    <h2 className="text-3xl font-bold text-entro-deep-green mb-6">
                         The B2B SaaS SEO Challenge
                     </h2>
 
-                    <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
-                        <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                    <div className="prose prose-lg max-w-none text-entro-deep-green/80 leading-relaxed mb-10">
+                        <p>
                             B2B SaaS companies face unique organic growth challenges: complex buyer journeys, long sales cycles, and competitive markets where well-funded players dominate search visibility.
                         </p>
-                        <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                        <p>
                             Many SaaS companies over-invest in bottom-funnel keywords while neglecting the educational content that builds pipeline. Others produce content at scale without the technical foundation to rank.
                         </p>
                     </div>
@@ -102,10 +95,10 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* SaaS-Specific Approach */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* SaaS-Specific Approach - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-12">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-12">
                         Our B2B SaaS Approach
                     </h2>
 
@@ -134,17 +127,17 @@ export default function B2BSaaSPage() {
                         ].map((approach) => (
                             <div
                                 key={approach.title}
-                                className="p-8 bg-white dark:bg-entro-black border border-border rounded-lg"
+                                className="card"
                             >
-                                <h3 className="text-xl font-semibold text-entro-black dark:text-white mb-3">
+                                <h3 className="text-xl font-semibold text-entro-off-white mb-3">
                                     {approach.title}
                                 </h3>
-                                <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+                                <p className="text-entro-light-neutral/70 mb-5 leading-relaxed">
                                     {approach.description}
                                 </p>
                                 <Link
                                     href={approach.link.href}
-                                    className="text-entro-green font-medium hover:text-entro-green-dark transition-colors"
+                                    className="text-entro-primary-action font-medium hover:text-entro-soft-green transition-colors"
                                 >
                                     {approach.link.label} →
                                 </Link>
@@ -154,25 +147,27 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* Case Framework */}
-            <section className="section-padding">
+            {/* Case Framework - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-8">
+                    <h2 className="text-3xl font-bold text-entro-deep-green mb-10">
                         B2B SaaS Case Study
                     </h2>
-                    <CaseFramework
-                        challenge="Series B project management SaaS struggling to compete against category leaders in organic search. Heavy reliance on paid acquisition with rising CAC. Documentation and help center driving minimal organic traffic."
-                        approach="Technical audit revealed 60% of product pages blocked from indexation. Implemented programmatic integration pages for 200+ partner apps. Built product-led content hub with templates and workflow guides. Optimized documentation for search."
-                        outcome="312% organic traffic growth in 9 months. Organic now accounts for 34% of qualified demos (up from 8%). CAC reduced by 41% through channel mix shift."
-                        confidential={true}
-                    />
+                    <div className="bg-entro-off-white border border-entro-deep-green/10 rounded-xl p-8">
+                        <CaseFramework
+                            challenge="Series B project management SaaS struggling to compete against category leaders in organic search. Heavy reliance on paid acquisition with rising CAC. Documentation and help center driving minimal organic traffic."
+                            approach="Technical audit revealed 60% of product pages blocked from indexation. Implemented programmatic integration pages for 200+ partner apps. Built product-led content hub with templates and workflow guides. Optimized documentation for search."
+                            outcome="312% organic traffic growth in 9 months. Organic now accounts for 34% of qualified demos (up from 8%). CAC reduced by 41% through channel mix shift."
+                            confidential={true}
+                        />
+                    </div>
                 </div>
             </section>
 
-            {/* Before/After */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Before/After - Darker section */}
+            <section className="section-padding bg-entro-deep-green-dark">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-8">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-10">
                         SaaS Client Results
                     </h2>
                     <div className="grid-3">
@@ -198,8 +193,8 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* Cross-Links */}
-            <section className="section-padding">
+            {/* Cross-Links - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="grid-2">
                         <InternalLinkPlaceholder
@@ -222,8 +217,8 @@ export default function B2BSaaSPage() {
                 </div>
             </section>
 
-            {/* CTA - Stronger push on solutions pages */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* CTA */}
+            <section className="section-padding bg-entro-deep-green-dark">
                 <div className="container-wide">
                     <CTAPlaceholder
                         variant="presignup"

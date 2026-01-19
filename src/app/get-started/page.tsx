@@ -6,14 +6,10 @@
  * Primary CTA: Discovery Call (Calendly embed) - ONLY page with this CTA
  * Secondary CTA: Pre-signup fallback
  * 
- * SEO Requirements:
- * - Content depth: Focused, conversion-optimized
- * - Internal links: ≥8 (every page links here via footer + contextual)
- * - This is a commercial-intent page
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import {
@@ -39,55 +35,55 @@ export default function GetStartedPage() {
             </div>
 
             {/* Hero */}
-            <section className="section-padding-sm">
+            <section className="section-padding-sm bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
-                            Let's Build Your Organic Growth Engine
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-off-white mb-6">
+                            Build Your Organic Growth Engine
                         </h1>
-                        <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400">
+                        <p className="text-xl text-entro-light-neutral/80 leading-relaxed">
                             Whether you're ready for a full engagement or just exploring options, we're here to help you understand what's possible.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Main Conversion Section */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Main Conversion Section - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
-                    <div className="grid md:grid-cols-2 gap-16">
+                    <div className="grid md:grid-cols-2 gap-12">
                         {/* Discovery Call - Primary CTA (ONLY on this page) */}
-                        <div className="bg-white dark:bg-entro-black p-8 rounded-lg border border-border">
+                        <div className="bg-entro-off-white p-10 rounded-2xl border border-entro-deep-green/10 shadow-sm">
                             <div className="mb-6">
-                                <span className="text-sm font-medium text-entro-green uppercase tracking-wider">
+                                <span className="text-xs font-semibold text-entro-off-white bg-entro-primary-action px-3 py-1.5 rounded-full uppercase tracking-wider">
                                     Recommended
                                 </span>
                             </div>
-                            <h2 className="text-2xl font-bold text-entro-black dark:text-white mb-4">
+                            <h2 className="text-2xl font-bold text-entro-deep-green mb-4">
                                 Book a Discovery Call
                             </h2>
-                            <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-6">
+                            <p className="text-entro-deep-green/70 mb-8 leading-relaxed">
                                 30-minute conversation to understand your goals, assess your current organic presence, and discuss whether Entro is the right fit.
                             </p>
 
-                            <ul className="space-y-3 mb-8">
+                            <ul className="space-y-4 mb-10">
                                 {[
                                     'Review your current organic performance',
                                     'Identify high-impact opportunities',
                                     'Discuss timeline and investment expectations',
                                     'Answer any questions about our approach',
                                 ].map((item) => (
-                                    <li key={item} className="flex items-center gap-2 text-sm text-entro-gray-600 dark:text-entro-gray-400">
-                                        <span className="w-5 h-5 bg-entro-green/10 text-entro-green rounded-full flex items-center justify-center text-xs">✓</span>
-                                        {item}
+                                    <li key={item} className="flex items-center gap-3 text-entro-deep-green/80">
+                                        <span className="w-6 h-6 bg-entro-primary-action/15 text-entro-muted-green rounded-full flex items-center justify-center text-sm font-bold">✓</span>
+                                        <span className="text-sm">{item}</span>
                                     </li>
                                 ))}
                             </ul>
 
                             {/* Calendly Placeholder */}
-                            <div className="placeholder-block" data-placeholder-type="calendly embed">
-                                <div className="text-center py-12">
-                                    <p className="text-sm text-entro-gray-500 mb-4">
+                            <div className="bg-entro-light-neutral border-2 border-dashed border-entro-deep-green/20 rounded-xl p-8" data-placeholder-type="calendly embed">
+                                <div className="text-center">
+                                    <p className="text-sm text-entro-deep-green/50 mb-6">
                                         Calendly scheduling widget will be embedded here
                                     </p>
                                     <Button variant="primary" size="lg">
@@ -98,50 +94,50 @@ export default function GetStartedPage() {
                         </div>
 
                         {/* Pre-signup - Secondary CTA */}
-                        <div className="bg-white dark:bg-entro-black p-8 rounded-lg border border-border">
-                            <h2 className="text-2xl font-bold text-entro-black dark:text-white mb-4">
+                        <div className="bg-entro-off-white p-10 rounded-2xl border border-entro-deep-green/10 shadow-sm">
+                            <h2 className="text-2xl font-bold text-entro-deep-green mb-4">
                                 Join Early Access
                             </h2>
-                            <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-6">
+                            <p className="text-entro-deep-green/70 mb-8 leading-relaxed">
                                 Not ready for a call yet? Get early access to our tools, benchmarks, and methodology content.
                             </p>
 
-                            <ul className="space-y-3 mb-8">
+                            <ul className="space-y-4 mb-10">
                                 {[
                                     'Exclusive SEO/AEO benchmark reports',
                                     'Industry-specific insights (B2B SaaS, FinTech)',
                                     'Early access to audit tools',
                                     "Priority scheduling when you're ready",
                                 ].map((item) => (
-                                    <li key={item} className="flex items-center gap-2 text-sm text-entro-gray-600 dark:text-entro-gray-400">
-                                        <span className="w-5 h-5 bg-entro-gray-200 dark:bg-entro-gray-800 rounded-full flex items-center justify-center text-xs">→</span>
-                                        {item}
+                                    <li key={item} className="flex items-center gap-3 text-entro-deep-green/80">
+                                        <span className="w-6 h-6 bg-entro-blue/15 text-entro-blue rounded-full flex items-center justify-center text-sm">→</span>
+                                        <span className="text-sm">{item}</span>
                                     </li>
                                 ))}
                             </ul>
 
                             {/* Pre-signup Form */}
-                            <form className="space-y-4">
+                            <form className="space-y-5">
                                 <div>
-                                    <label htmlFor="email" className="block text-sm font-medium text-entro-gray-700 dark:text-entro-gray-300 mb-1">
+                                    <label htmlFor="email" className="block text-sm font-medium text-entro-deep-green mb-2">
                                         Work Email
                                     </label>
                                     <input
                                         type="email"
                                         id="email"
                                         placeholder="you@company.com"
-                                        className="w-full px-4 py-3 bg-entro-gray-100 dark:bg-entro-gray-900 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-entro-green"
+                                        className="w-full px-5 py-3.5 bg-white border border-entro-deep-green/15 rounded-lg text-entro-deep-green placeholder-entro-deep-green/40 focus:outline-none focus:ring-2 focus:ring-entro-primary-action focus:border-transparent"
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="company" className="block text-sm font-medium text-entro-gray-700 dark:text-entro-gray-300 mb-1">
+                                    <label htmlFor="company" className="block text-sm font-medium text-entro-deep-green mb-2">
                                         Company
                                     </label>
                                     <input
                                         type="text"
                                         id="company"
                                         placeholder="Your company name"
-                                        className="w-full px-4 py-3 bg-entro-gray-100 dark:bg-entro-gray-900 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-entro-green"
+                                        className="w-full px-5 py-3.5 bg-white border border-entro-deep-green/15 rounded-lg text-entro-deep-green placeholder-entro-deep-green/40 focus:outline-none focus:ring-2 focus:ring-entro-primary-action focus:border-transparent"
                                     />
                                 </div>
                                 <Button variant="secondary" size="lg" className="w-full">
@@ -153,14 +149,14 @@ export default function GetStartedPage() {
                 </div>
             </section>
 
-            {/* What to Expect */}
-            <section className="section-padding">
+            {/* What to Expect - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-12 text-center">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-14 text-center">
                         What Happens Next
                     </h2>
 
-                    <div className="grid md:grid-cols-4 gap-8">
+                    <div className="grid md:grid-cols-4 gap-10">
                         {[
                             {
                                 step: '01',
@@ -184,13 +180,13 @@ export default function GetStartedPage() {
                             },
                         ].map((phase) => (
                             <div key={phase.step} className="text-center">
-                                <span className="text-5xl font-bold text-entro-gray-200 dark:text-entro-gray-800">
+                                <span className="text-6xl font-bold text-entro-primary-action/20">
                                     {phase.step}
                                 </span>
-                                <h3 className="text-lg font-semibold text-entro-black dark:text-white mt-2 mb-2">
+                                <h3 className="text-lg font-semibold text-entro-off-white mt-3 mb-3">
                                     {phase.title}
                                 </h3>
-                                <p className="text-sm text-entro-gray-600 dark:text-entro-gray-400">
+                                <p className="text-sm text-entro-light-neutral/70 leading-relaxed">
                                     {phase.description}
                                 </p>
                             </div>
@@ -200,7 +196,7 @@ export default function GetStartedPage() {
             </section>
 
             {/* Metrics / Social Proof */}
-            <section className="section-padding-sm bg-entro-gray-100 dark:bg-entro-charcoal">
+            <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
                 <div className="container-wide">
                     <div className="grid-4">
                         <MetricBlock
@@ -235,14 +231,14 @@ export default function GetStartedPage() {
                 </div>
             </section>
 
-            {/* FAQ Placeholder */}
-            <section className="section-padding">
+            {/* FAQ - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-narrow">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-8">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-10">
                         Common Questions
                     </h2>
 
-                    <div className="space-y-6">
+                    <div className="space-y-8">
                         {[
                             {
                                 q: "What's the typical investment range?",
@@ -261,11 +257,11 @@ export default function GetStartedPage() {
                                 a: "We focus on B2B SaaS and FinTech. This specialization means deeper expertise and faster results for companies in these verticals.",
                             },
                         ].map((faq) => (
-                            <div key={faq.q} className="border-b border-border pb-6">
-                                <h3 className="font-semibold text-entro-black dark:text-white mb-2">
+                            <div key={faq.q} className="border-b border-entro-off-white/10 pb-8">
+                                <h3 className="font-semibold text-entro-off-white mb-3 text-lg">
                                     {faq.q}
                                 </h3>
-                                <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                                <p className="text-entro-light-neutral/70 leading-relaxed">
                                     {faq.a}
                                 </p>
                             </div>
@@ -274,26 +270,30 @@ export default function GetStartedPage() {
                 </div>
             </section>
 
-            {/* Cross-Links */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Cross-Links - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
                     <div className="grid-2">
-                        <InternalLinkPlaceholder
-                            title="Learn More About Our Work"
-                            links={[
-                                { label: 'Our Services', href: '/services/' },
-                                { label: 'Technical SEO', href: '/methodology/technical-seo/' },
-                                { label: 'AEO Optimization', href: '/methodology/aeo-optimization/' },
-                            ]}
-                        />
-                        <InternalLinkPlaceholder
-                            title="Industry Solutions"
-                            links={[
-                                { label: 'SEO for B2B SaaS', href: '/solutions/b2b-saas/' },
-                                { label: 'SEO for FinTech', href: '/solutions/fintech/' },
-                                { label: 'About Entro', href: '/about/' },
-                            ]}
-                        />
+                        <div className="bg-entro-off-white p-8 rounded-xl border border-entro-deep-green/10">
+                            <InternalLinkPlaceholder
+                                title="Learn More About Our Work"
+                                links={[
+                                    { label: 'Our Services', href: '/services/' },
+                                    { label: 'Technical SEO', href: '/methodology/technical-seo/' },
+                                    { label: 'AEO Optimization', href: '/methodology/aeo-optimization/' },
+                                ]}
+                            />
+                        </div>
+                        <div className="bg-entro-off-white p-8 rounded-xl border border-entro-deep-green/10">
+                            <InternalLinkPlaceholder
+                                title="Industry Solutions"
+                                links={[
+                                    { label: 'SEO for B2B SaaS', href: '/solutions/b2b-saas/' },
+                                    { label: 'SEO for FinTech', href: '/solutions/fintech/' },
+                                    { label: 'About Entro', href: '/about/' },
+                                ]}
+                            />
+                        </div>
                     </div>
                 </div>
             </section>

@@ -47,7 +47,8 @@
 }
 
 /* Tailwind v4 theme tokens */
-@theme inline {
+/* stylelint-disable at-rule-no-unknown */
+@theme {
   /* Core */
   --color-background: var(--background);
   --color-background-dark: var(--background-dark);
@@ -193,6 +194,39 @@ a:hover {
 }
 
 /* ============================================
+   INTERNAL LINK STYLES
+   Visible, actionable navigation
+   ============================================ */
+
+.internal-link {
+  color: var(--entro-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  font-weight: 500;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.internal-link:hover {
+  color: var(--entro-primary-action);
+  text-decoration-color: var(--entro-primary-action);
+}
+
+/* Internal link variant for dark backgrounds */
+.internal-link-light {
+  color: var(--entro-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.internal-link-light:hover {
+  color: var(--entro-primary-action);
+}
+
+/* ============================================
    SECTION STYLES
    Alternating panels for visual rhythm
    ============================================ */
@@ -256,13 +290,19 @@ a:hover {
 }
 
 .section-padding {
-  padding-top: 96px;
-  padding-bottom: 96px;
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
 .section-padding-sm {
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+/* Hero-specific padding (reduced for density) */
+.section-hero {
+  padding-top: 48px;
+  padding-bottom: 56px;
 }
 
 /* Grid Layouts */
@@ -318,6 +358,7 @@ a:hover {
    ============================================ */
 
 .card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
   background: rgba(235, 239, 219, 0.04);
   border: 1px solid var(--border-color-strong);
   border-radius: 12px;

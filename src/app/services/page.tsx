@@ -6,9 +6,7 @@
  * Primary CTA: Pre-signup
  * Secondary CTA: View specific capabilities
  * 
- * SEO Requirements:
- * - Target: 800-1500 words when content is added
- * - Internal links: ≥8 (methodology x2, solutions x2, contact, about, home, footer)
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
@@ -17,10 +15,8 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import {
     MetricBlock,
-    ChartPlaceholder,
     InternalLinkPlaceholder,
     CTAPlaceholder,
-    ContentPlaceholder,
 } from '@/components/placeholders';
 
 export const metadata: Metadata = {
@@ -44,13 +40,13 @@ const services = [
     {
         title: 'Content Strategy',
         description: 'Topic clustering, editorial planning, and content velocity optimization. AI-assisted production with human quality control.',
-        href: '/methodology/technical-seo/', // Links to methodology
+        href: '/methodology/technical-seo/',
         metrics: ['3x content velocity', '89% first-page ranking rate'],
     },
     {
         title: 'Link Architecture',
         description: 'Internal linking systems, authority flow optimization, and strategic external link acquisition.',
-        href: '/methodology/technical-seo/', // Links to methodology
+        href: '/methodology/technical-seo/',
         metrics: ['8+ internal links per page', '156% PageRank flow improvement'],
     },
 ];
@@ -68,46 +64,46 @@ export default function ServicesPage() {
             </div>
 
             {/* Hero */}
-            <section className="section-padding-sm">
+            <section className="section-padding-sm bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-off-white mb-6">
                             Enterprise SEO & AEO Services
                         </h1>
-                        <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400">
+                        <p className="text-xl text-entro-light-neutral/80 leading-relaxed">
                             Systematic, data-driven organic growth services designed for B2B SaaS and FinTech companies investing $2k–$20k+/month in search as a core growth channel.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Services Grid */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Services Grid - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
                     <div className="grid md:grid-cols-2 gap-8">
                         {services.map((service) => (
                             <Link
                                 key={service.title}
                                 href={service.href}
-                                className="group p-8 bg-white dark:bg-entro-black border border-border rounded-lg hover:border-entro-green transition-all"
+                                className="group p-8 bg-entro-off-white border border-entro-deep-green/10 rounded-xl hover:border-entro-primary-action/50 hover:shadow-lg transition-all duration-200"
                             >
-                                <h3 className="text-2xl font-semibold text-entro-black dark:text-white mb-3 group-hover:text-entro-green transition-colors">
+                                <h3 className="text-2xl font-semibold text-entro-deep-green mb-3 group-hover:text-entro-muted-green transition-colors">
                                     {service.title}
                                 </h3>
-                                <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+                                <p className="text-entro-deep-green/70 mb-5 leading-relaxed">
                                     {service.description}
                                 </p>
-                                <div className="flex flex-wrap gap-2 mb-4">
+                                <div className="flex flex-wrap gap-2 mb-5">
                                     {service.metrics.map((metric) => (
                                         <span
                                             key={metric}
-                                            className="text-xs bg-entro-green/10 text-entro-green px-2 py-1 rounded"
+                                            className="text-xs bg-entro-primary-action/15 text-entro-muted-green px-3 py-1.5 rounded-full font-medium"
                                         >
                                             {metric}
                                         </span>
                                     ))}
                                 </div>
-                                <span className="text-entro-green font-medium">
+                                <span className="text-entro-muted-green font-medium group-hover:text-entro-primary-action transition-colors">
                                     View methodology →
                                 </span>
                             </Link>
@@ -116,10 +112,10 @@ export default function ServicesPage() {
                 </div>
             </section>
 
-            {/* Process Overview */}
-            <section className="section-padding">
+            {/* Process Overview - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-12">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-12">
                         How We Work
                     </h2>
 
@@ -131,13 +127,13 @@ export default function ServicesPage() {
                             { step: '04', title: 'Iterate', desc: 'Continuous optimization based on performance data' },
                         ].map((phase) => (
                             <div key={phase.step} className="relative">
-                                <span className="text-6xl font-bold text-entro-gray-200 dark:text-entro-gray-800">
+                                <span className="text-6xl font-bold text-entro-primary-action/20">
                                     {phase.step}
                                 </span>
-                                <h3 className="text-xl font-semibold text-entro-black dark:text-white mt-2 mb-2">
+                                <h3 className="text-xl font-semibold text-entro-off-white mt-2 mb-2">
                                     {phase.title}
                                 </h3>
-                                <p className="text-sm text-entro-gray-600 dark:text-entro-gray-400">
+                                <p className="text-sm text-entro-light-neutral/70 leading-relaxed">
                                     {phase.desc}
                                 </p>
                             </div>
@@ -145,7 +141,7 @@ export default function ServicesPage() {
                     </div>
 
                     {/* Internal Links */}
-                    <div className="mt-12 grid-2">
+                    <div className="mt-16 grid-2">
                         <InternalLinkPlaceholder
                             title="Deep Dive: Methodology"
                             links={[
@@ -164,8 +160,8 @@ export default function ServicesPage() {
                 </div>
             </section>
 
-            {/* Metrics */}
-            <section className="section-padding-sm bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Metrics - Darker section */}
+            <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
                 <div className="container-wide">
                     <div className="grid-3">
                         <MetricBlock
@@ -194,7 +190,7 @@ export default function ServicesPage() {
             </section>
 
             {/* CTA */}
-            <section className="section-padding">
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
                     <CTAPlaceholder variant="presignup" />
                 </div>
