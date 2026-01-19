@@ -1,7 +1,7 @@
 /**
  * Header Component
- * Global navigation with primary CTA (Get Started)
- * Note: "Book a Discovery Call" does NOT appear here per spec
+ * Dark institutional aesthetic with Acumen palette
+ * Global navigation with primary CTA: "Get Started"
  */
 
 import Link from 'next/link';
@@ -31,9 +31,9 @@ const navigation = [
 
 export function Header() {
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <header className="sticky top-0 z-50 w-full bg-entro-deep-green-dark/95 backdrop-blur-sm border-b border-entro-off-white/10">
             <div className="container-wide">
-                <div className="flex h-16 items-center justify-between">
+                <div className="flex h-18 items-center justify-between py-4">
                     {/* Logo */}
                     <Link href="/" className="flex items-center">
                         <Logo size="md" variant="full" />
@@ -45,20 +45,20 @@ export function Header() {
                             <div key={item.name} className="relative group">
                                 <Link
                                     href={item.href}
-                                    className="text-sm font-medium text-entro-gray-600 hover:text-entro-black dark:text-entro-gray-400 dark:hover:text-entro-white transition-colors"
+                                    className="text-sm font-medium text-entro-light-neutral/80 hover:text-entro-off-white transition-colors duration-200"
                                 >
                                     {item.name}
                                 </Link>
 
                                 {/* Dropdown for items with children */}
                                 {item.children && (
-                                    <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                                        <div className="bg-background border border-border rounded-lg shadow-lg py-2 min-w-[180px]">
+                                    <div className="absolute left-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                        <div className="bg-entro-deep-green-dark border border-entro-off-white/15 rounded-lg shadow-xl py-2 min-w-[200px]">
                                             {item.children.map((child) => (
                                                 <Link
                                                     key={child.name}
                                                     href={child.href}
-                                                    className="block px-4 py-2 text-sm text-entro-gray-600 hover:text-entro-black hover:bg-entro-gray-100 dark:text-entro-gray-400 dark:hover:text-entro-white dark:hover:bg-entro-gray-900 transition-colors"
+                                                    className="block px-4 py-2.5 text-sm text-entro-light-neutral/80 hover:text-entro-primary-action hover:bg-entro-off-white/5 transition-colors duration-150"
                                                 >
                                                     {child.name}
                                                 </Link>
@@ -76,8 +76,11 @@ export function Header() {
                             Get Started
                         </Button>
 
-                        {/* Mobile menu button - placeholder */}
-                        <button className="md:hidden p-2 text-entro-gray-600 hover:text-entro-black" aria-label="Open menu">
+                        {/* Mobile menu button */}
+                        <button
+                            className="md:hidden p-2 text-entro-off-white/70 hover:text-entro-off-white transition-colors"
+                            aria-label="Open menu"
+                        >
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M4 6h16M4 12h16M4 18h16" />
                             </svg>

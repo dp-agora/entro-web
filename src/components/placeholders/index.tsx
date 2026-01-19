@@ -1,7 +1,7 @@
 /**
  * Placeholder Components
  * Modular scaffolding for future data injection
- * All components show illustrative (but clearly labeled) data
+ * Styled with Acumen palette - dark institutional aesthetic
  */
 
 import { ReactNode } from 'react';
@@ -9,6 +9,7 @@ import { ReactNode } from 'react';
 // ============================================
 // METRIC BLOCK
 // Data shape: { label, value, delta, unit }
+// Key numbers in #92D051, muted greens for deltas
 // ============================================
 
 interface MetricBlockProps {
@@ -29,25 +30,25 @@ export function MetricBlock({
     illustrative = true,
 }: MetricBlockProps) {
     const deltaColors = {
-        positive: 'text-green-500',
-        negative: 'text-red-500',
-        neutral: 'text-entro-gray-500',
+        positive: 'text-entro-muted-green',
+        negative: 'text-entro-error',
+        neutral: 'text-entro-soft-green',
     };
 
     return (
         <div className="placeholder-block placeholder-metric" data-placeholder-type="metric">
             {illustrative && (
-                <span className="absolute top-2 right-2 text-xs text-entro-gray-400 bg-entro-gray-100 dark:bg-entro-gray-800 px-2 py-1 rounded">
+                <span className="absolute top-3 right-3 text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                     Illustrative
                 </span>
             )}
             <div className="text-center">
-                <p className="text-sm text-entro-gray-500 mb-1">{label}</p>
-                <p className="text-4xl font-bold text-entro-black dark:text-entro-white">
+                <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-2">{label}</p>
+                <p className="text-4xl font-bold text-entro-primary-action">
                     {value}{unit}
                 </p>
-                <p className={`text-sm font-medium mt-1 ${deltaColors[deltaType]}`}>
-                    {delta} vs. previous period
+                <p className={`text-sm mt-2 ${deltaColors[deltaType]}`}>
+                    {delta}
                 </p>
             </div>
         </div>
@@ -57,6 +58,7 @@ export function MetricBlock({
 // ============================================
 // CHART PLACEHOLDER
 // Data shape: { timeSeriesData, annotations }
+// Uses palette colors, no grayscale
 // ============================================
 
 interface ChartPlaceholderProps {
@@ -70,26 +72,35 @@ export function ChartPlaceholder({
     type = 'line',
     illustrative = true,
 }: ChartPlaceholderProps) {
+    // Generate bars with palette colors
+    const barHeights = [40, 55, 45, 70, 65, 85, 75, 90, 95, 88, 100, 105];
+
     return (
         <div className="placeholder-block placeholder-chart" data-placeholder-type="chart">
             {illustrative && (
-                <span className="absolute top-2 right-2 text-xs text-entro-gray-400 bg-entro-gray-100 dark:bg-entro-gray-800 px-2 py-1 rounded">
+                <span className="absolute top-3 right-3 text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                     Illustrative
                 </span>
             )}
-            <div className="text-center">
-                <p className="text-sm text-entro-gray-500 mb-4">{title}</p>
-                {/* Illustrative chart visualization */}
-                <div className="flex items-end justify-center gap-2 h-40">
-                    {[40, 55, 45, 70, 65, 85, 75, 90, 95, 88, 100, 105].map((height, i) => (
+            <div className="text-center w-full">
+                <p className="text-sm text-entro-soft-green mb-6">{title}</p>
+                {/* Chart visualization with palette colors */}
+                <div className="flex items-end justify-center gap-2 h-44 px-4">
+                    {barHeights.map((height, i) => (
                         <div
                             key={i}
-                            className="w-6 bg-gradient-to-t from-entro-green to-entro-green-light rounded-t opacity-70"
-                            style={{ height: `${height}%` }}
+                            className="flex-1 max-w-8 rounded-t transition-all duration-300"
+                            style={{
+                                height: `${height}%`,
+                                background: i >= barHeights.length - 3
+                                    ? 'linear-gradient(180deg, #92D051 0%, #629A55 100%)'
+                                    : 'linear-gradient(180deg, #629A55 0%, #2F412B 100%)',
+                                opacity: 0.4 + (i / barHeights.length) * 0.6
+                            }}
                         />
                     ))}
                 </div>
-                <p className="text-xs text-entro-gray-400 mt-4">
+                <p className="text-xs text-entro-soft-green/60 mt-6">
                     {type === 'line' ? 'Time series data' : 'Comparative analysis'}
                 </p>
             </div>
@@ -120,26 +131,26 @@ export function BeforeAfterCard({
     return (
         <div className="placeholder-block placeholder-case-study" data-placeholder-type="before/after">
             {illustrative && (
-                <span className="absolute top-2 right-2 text-xs text-entro-gray-400 bg-entro-gray-100 dark:bg-entro-gray-800 px-2 py-1 rounded">
+                <span className="absolute top-3 right-3 text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                     Illustrative
                 </span>
             )}
             <div>
-                <p className="text-xs text-entro-gray-500 uppercase tracking-wider mb-2">
+                <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-2">
                     {context}
                 </p>
-                <p className="text-lg font-semibold text-entro-black dark:text-entro-white mb-4">
+                <p className="text-lg font-semibold text-entro-off-white mb-5">
                     {metric}
                 </p>
                 <div className="flex items-center gap-4">
-                    <div className="flex-1 text-center p-4 bg-entro-gray-100 dark:bg-entro-gray-900 rounded-lg">
-                        <p className="text-xs text-entro-gray-500 mb-1">Before</p>
-                        <p className="text-2xl font-bold text-entro-gray-600">{before}</p>
+                    <div className="flex-1 text-center p-4 bg-entro-deep-green-light/30 border border-entro-off-white/10 rounded-lg">
+                        <p className="text-xs text-entro-soft-green mb-1">Before</p>
+                        <p className="text-2xl font-bold text-entro-light-neutral/60">{before}</p>
                     </div>
-                    <div className="text-entro-green text-2xl">→</div>
-                    <div className="flex-1 text-center p-4 bg-entro-green/10 rounded-lg border border-entro-green/20">
-                        <p className="text-xs text-entro-gray-500 mb-1">After</p>
-                        <p className="text-2xl font-bold text-entro-green">{after}</p>
+                    <div className="text-entro-primary-action text-xl">→</div>
+                    <div className="flex-1 text-center p-4 bg-entro-primary-action/10 border border-entro-primary-action/30 rounded-lg">
+                        <p className="text-xs text-entro-soft-green mb-1">After</p>
+                        <p className="text-2xl font-bold text-entro-primary-action">{after}</p>
                     </div>
                 </div>
             </div>
@@ -150,7 +161,6 @@ export function BeforeAfterCard({
 // ============================================
 // CASE FRAMEWORK SECTION
 // Data shape: { challenge, approach, outcome, clientLogo? }
-// Confidential variant for pre-logo state
 // ============================================
 
 interface CaseFrameworkProps {
@@ -170,44 +180,44 @@ export function CaseFramework({
 }: CaseFrameworkProps) {
     return (
         <div className="placeholder-block" data-placeholder-type="case framework">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-8">
                 <div>
                     {confidential ? (
-                        <span className="inline-flex items-center gap-2 text-sm text-entro-gray-500">
+                        <span className="inline-flex items-center gap-2 text-sm text-entro-soft-green">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                             Confidential Case Study
                         </span>
                     ) : (
-                        <div className="h-8 w-24 bg-entro-gray-200 dark:bg-entro-gray-800 rounded" />
+                        <div className="h-8 w-24 bg-entro-light-neutral/10 rounded" />
                     )}
                 </div>
                 {illustrative && (
-                    <span className="text-xs text-entro-gray-400 bg-entro-gray-100 dark:bg-entro-gray-800 px-2 py-1 rounded">
+                    <span className="text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                         Framework Preview
                     </span>
                 )}
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-8">
                 <div>
-                    <h4 className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-2">
+                    <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-3">
                         Challenge
                     </h4>
-                    <p className="text-entro-gray-700 dark:text-entro-gray-300">{challenge}</p>
+                    <p className="text-entro-light-neutral/80 leading-relaxed">{challenge}</p>
                 </div>
                 <div>
-                    <h4 className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-2">
+                    <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-3">
                         Approach
                     </h4>
-                    <p className="text-entro-gray-700 dark:text-entro-gray-300">{approach}</p>
+                    <p className="text-entro-light-neutral/80 leading-relaxed">{approach}</p>
                 </div>
                 <div>
-                    <h4 className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-2">
+                    <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-3">
                         Outcome
                     </h4>
-                    <p className="text-entro-green font-medium">{outcome}</p>
+                    <p className="text-entro-primary-action font-medium leading-relaxed">{outcome}</p>
                 </div>
             </div>
         </div>
@@ -217,7 +227,6 @@ export function CaseFramework({
 // ============================================
 // AUDIT OUTPUT PREVIEW
 // Data shape: { score, findings[], priorityActions[] }
-// Supports future product wedge
 // ============================================
 
 interface AuditFinding {
@@ -249,39 +258,39 @@ export function AuditOutputPreview({
     illustrative = true,
 }: AuditOutputPreviewProps) {
     const typeColors = {
-        critical: 'bg-red-500',
-        warning: 'bg-yellow-500',
-        info: 'bg-blue-500',
+        critical: 'bg-entro-error',
+        warning: 'bg-entro-warning',
+        info: 'bg-entro-blue',
     };
 
-    const scoreColor = score >= 80 ? 'text-green-500' : score >= 60 ? 'text-yellow-500' : 'text-red-500';
+    const scoreColor = score >= 80 ? 'text-entro-primary-action' : score >= 60 ? 'text-entro-warning' : 'text-entro-error';
 
     return (
         <div className="placeholder-block" data-placeholder-type="audit output">
             {illustrative && (
-                <span className="absolute top-2 right-2 text-xs text-entro-gray-400 bg-entro-gray-100 dark:bg-entro-gray-800 px-2 py-1 rounded">
+                <span className="absolute top-3 right-3 text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                     Sample Output
                 </span>
             )}
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-8">
                 {/* Score */}
-                <div className="text-center p-6 bg-entro-gray-100 dark:bg-entro-gray-900 rounded-lg">
-                    <p className="text-sm text-entro-gray-500 mb-2">{scoreLabel}</p>
-                    <p className={`text-5xl font-bold ${scoreColor}`}>{score}</p>
-                    <p className="text-xs text-entro-gray-400 mt-2">out of 100</p>
+                <div className="text-center p-8 bg-entro-deep-green-light/30 border border-entro-off-white/10 rounded-xl">
+                    <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-3">{scoreLabel}</p>
+                    <p className={`text-6xl font-bold ${scoreColor}`}>{score}</p>
+                    <p className="text-xs text-entro-soft-green/60 mt-2">out of 100</p>
                 </div>
 
                 {/* Findings */}
                 <div>
-                    <h4 className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-3">
+                    <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-4">
                         Key Findings
                     </h4>
-                    <ul className="space-y-2">
+                    <ul className="space-y-3">
                         {findings.map((finding, i) => (
-                            <li key={i} className="flex items-start gap-2">
+                            <li key={i} className="flex items-start gap-3">
                                 <span className={`w-2 h-2 rounded-full mt-1.5 ${typeColors[finding.type]}`} />
-                                <span className="text-sm text-entro-gray-700 dark:text-entro-gray-300">
+                                <span className="text-sm text-entro-light-neutral/80">
                                     {finding.message}
                                 </span>
                             </li>
@@ -291,16 +300,16 @@ export function AuditOutputPreview({
 
                 {/* Priority Actions */}
                 <div>
-                    <h4 className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-3">
+                    <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-4">
                         Priority Actions
                     </h4>
-                    <ol className="space-y-2">
+                    <ol className="space-y-3">
                         {priorityActions.map((action, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                                <span className="text-xs font-bold text-entro-green bg-entro-green/10 w-5 h-5 rounded-full flex items-center justify-center mt-0.5">
+                            <li key={i} className="flex items-start gap-3">
+                                <span className="text-xs font-bold text-entro-deep-green bg-entro-primary-action w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0">
                                     {i + 1}
                                 </span>
-                                <span className="text-sm text-entro-gray-700 dark:text-entro-gray-300">
+                                <span className="text-sm text-entro-light-neutral/80">
                                     {action}
                                 </span>
                             </li>
@@ -331,18 +340,19 @@ export function InternalLinkPlaceholder({
     ],
 }: InternalLinkPlaceholderProps) {
     return (
-        <div className="internal-link-zone">
-            <p className="text-sm font-semibold text-entro-gray-500 uppercase tracking-wider mb-3">
+        <div className="internal-link-zone py-4">
+            <p className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-4">
                 {title}
             </p>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
                 {links.map((link) => (
                     <li key={link.href}>
                         <a
                             href={link.href}
-                            className="text-entro-green hover:text-entro-green-dark transition-colors text-sm font-medium"
+                            className="text-entro-primary-action hover:text-entro-soft-green transition-colors duration-200 text-sm font-medium inline-flex items-center gap-2"
                         >
-                            → {link.label}
+                            <span className="text-entro-muted-green">→</span>
+                            {link.label}
                         </a>
                     </li>
                 ))}
@@ -372,25 +382,25 @@ export function CTAPlaceholder({
         : 'Book a discovery call to discuss your organic growth strategy.',
 }: CTAPlaceholderProps) {
     return (
-        <div className="placeholder-block placeholder-cta bg-entro-charcoal text-white" data-placeholder-type="cta">
-            <div className="text-center py-8">
-                <h3 className="text-2xl font-bold mb-2">{headline}</h3>
-                <p className="text-entro-gray-400 mb-6 max-w-md mx-auto">{subheadline}</p>
+        <div className="bg-entro-light-neutral rounded-2xl p-12" data-placeholder-type="cta">
+            <div className="text-center">
+                <h3 className="text-3xl font-bold text-entro-deep-green mb-3">{headline}</h3>
+                <p className="text-entro-deep-green/70 mb-8 max-w-md mx-auto">{subheadline}</p>
                 {variant === 'presignup' ? (
-                    <form className="flex gap-2 max-w-md mx-auto">
+                    <form className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
                         <input
                             type="email"
-                            placeholder="Email"
-                            className="flex-1 px-4 py-3 bg-entro-gray-800 border border-entro-gray-700 rounded-lg text-white placeholder-entro-gray-500 focus:outline-none focus:ring-2 focus:ring-entro-green"
+                            placeholder="Work email"
+                            className="flex-1 px-5 py-3.5 bg-white border border-entro-deep-green/20 rounded-lg text-entro-deep-green placeholder-entro-deep-green/40 focus:outline-none focus:ring-2 focus:ring-entro-primary-action focus:border-transparent"
                         />
                         <input
                             type="text"
                             placeholder="Company"
-                            className="flex-1 px-4 py-3 bg-entro-gray-800 border border-entro-gray-700 rounded-lg text-white placeholder-entro-gray-500 focus:outline-none focus:ring-2 focus:ring-entro-green"
+                            className="flex-1 px-5 py-3.5 bg-white border border-entro-deep-green/20 rounded-lg text-entro-deep-green placeholder-entro-deep-green/40 focus:outline-none focus:ring-2 focus:ring-entro-primary-action focus:border-transparent"
                         />
                         <button
                             type="submit"
-                            className="px-6 py-3 bg-entro-green text-white font-medium rounded-lg hover:bg-entro-green-dark transition-colors"
+                            className="px-8 py-3.5 bg-entro-primary-action text-entro-deep-green font-semibold rounded-lg hover:bg-[#a3dc6a] transition-colors duration-200"
                         >
                             Join
                         </button>
@@ -398,7 +408,7 @@ export function CTAPlaceholder({
                 ) : (
                     <a
                         href="/get-started/"
-                        className="inline-block px-8 py-4 bg-entro-green text-white font-medium rounded-lg hover:bg-entro-green-dark transition-colors"
+                        className="inline-block px-10 py-4 bg-entro-primary-action text-entro-deep-green font-semibold rounded-lg hover:bg-[#a3dc6a] transition-colors duration-200"
                     >
                         Book a Discovery Call
                     </a>
@@ -424,24 +434,24 @@ export function ContentPlaceholder({
 }: ContentPlaceholderProps) {
     return (
         <div className="space-y-8">
-            <div className="bg-entro-gray-100 dark:bg-entro-gray-900 border border-dashed border-entro-gray-300 dark:border-entro-gray-700 rounded-lg p-6">
-                <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-medium text-entro-gray-500 uppercase tracking-wider">
+            <div className="bg-entro-deep-green-light/20 border border-dashed border-entro-off-white/15 rounded-xl p-8">
+                <div className="flex items-center justify-between mb-6">
+                    <span className="text-xs font-medium text-entro-soft-green uppercase tracking-wider">
                         Content Area
                     </span>
-                    <span className="text-xs text-entro-gray-400 bg-white dark:bg-entro-gray-800 px-2 py-1 rounded">
+                    <span className="text-xs text-entro-soft-green/60 bg-entro-deep-green-light/40 px-3 py-1 rounded-full">
                         Target: {wordCountTarget} words
                     </span>
                 </div>
 
                 {Array.from({ length: sections }).map((_, i) => (
-                    <div key={i} className="mb-6 last:mb-0">
-                        <div className="h-6 bg-entro-gray-200 dark:bg-entro-gray-800 rounded w-2/3 mb-3" />
-                        <div className="space-y-2">
-                            <div className="h-4 bg-entro-gray-200 dark:bg-entro-gray-800 rounded w-full" />
-                            <div className="h-4 bg-entro-gray-200 dark:bg-entro-gray-800 rounded w-full" />
-                            <div className="h-4 bg-entro-gray-200 dark:bg-entro-gray-800 rounded w-5/6" />
-                            <div className="h-4 bg-entro-gray-200 dark:bg-entro-gray-800 rounded w-4/5" />
+                    <div key={i} className="mb-8 last:mb-0">
+                        <div className="h-6 bg-entro-off-white/10 rounded w-2/3 mb-4" />
+                        <div className="space-y-2.5">
+                            <div className="h-4 bg-entro-off-white/8 rounded w-full" />
+                            <div className="h-4 bg-entro-off-white/8 rounded w-full" />
+                            <div className="h-4 bg-entro-off-white/8 rounded w-5/6" />
+                            <div className="h-4 bg-entro-off-white/8 rounded w-4/5" />
                         </div>
                     </div>
                 ))}

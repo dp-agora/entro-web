@@ -6,10 +6,8 @@
  * Primary CTA: Pre-signup (Email + Company)
  * Secondary CTA: Explore Methodology
  * 
- * SEO Requirements:
- * - Target: 800-1500 words when content is added
- * - Internal links: ≥8 (covered by footer + contextual)
- * - No orphan status: Linked from all pages via footer
+ * Dark institutional aesthetic with Acumen palette
+ * Sectional contrast using light panels on dark background
  */
 
 import { Metadata } from 'next';
@@ -22,7 +20,6 @@ import {
   AuditOutputPreview,
   InternalLinkPlaceholder,
   CTAPlaceholder,
-  ContentPlaceholder,
 } from '@/components/placeholders';
 
 export const metadata: Metadata = {
@@ -34,15 +31,15 @@ export default function HomePage() {
   return (
     <div>
       {/* ============================================
-          HERO SECTION
+          HERO SECTION - Dark background
           ============================================ */}
-      <section className="section-padding bg-gradient-to-b from-entro-gray-100 to-white dark:from-entro-charcoal dark:to-entro-black">
+      <section className="section-padding bg-entro-deep-green">
         <div className="container-wide">
           <div className="max-w-3xl">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-entro-off-white mb-6 leading-[1.1]">
               Enterprise-Grade Organic Growth
             </h1>
-            <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400 mb-8 max-w-2xl">
+            <p className="text-xl text-entro-light-neutral/80 mb-10 max-w-2xl leading-relaxed">
               Systematic SEO and AEO strategies for VC-backed companies ready to invest in search as a core growth channel.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -58,10 +55,9 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          METRICS OVERVIEW
-          Placeholder for key performance indicators
+          METRICS OVERVIEW - Subtle dark section
           ============================================ */}
-      <section className="section-padding-sm border-b border-border">
+      <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
         <div className="container-wide">
           <div className="grid-4">
             <MetricBlock
@@ -97,17 +93,16 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          VALUE PROPOSITION
-          Why Entro - differentiation narrative
+          VALUE PROPOSITION - Dark with contrast
           ============================================ */}
-      <section className="section-padding">
+      <section className="section-padding bg-entro-deep-green">
         <div className="container-wide">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-entro-off-white mb-6 leading-tight">
                 The Rigor of Enterprise SEO. The Speed of a Focused Team.
               </h2>
-              <div className="space-y-4 text-entro-gray-600 dark:text-entro-gray-400">
+              <div className="space-y-5 text-entro-light-neutral/80 leading-relaxed">
                 <p>
                   We apply the same frameworks and systematization as top-tier SEO consultancies—but with a smaller team, higher-touch support, and faster iteration cycles.
                 </p>
@@ -117,14 +112,16 @@ export default function HomePage() {
               </div>
 
               {/* Internal Links - Contextual */}
-              <InternalLinkPlaceholder
-                title="Explore Our Approach"
-                links={[
-                  { label: 'Technical SEO Methodology', href: '/methodology/technical-seo/' },
-                  { label: 'AEO Optimization Framework', href: '/methodology/aeo-optimization/' },
-                  { label: 'Our Services', href: '/services/' },
-                ]}
-              />
+              <div className="mt-8">
+                <InternalLinkPlaceholder
+                  title="Explore Our Approach"
+                  links={[
+                    { label: 'Technical SEO Methodology', href: '/methodology/technical-seo/' },
+                    { label: 'AEO Optimization Framework', href: '/methodology/aeo-optimization/' },
+                    { label: 'Our Services', href: '/services/' },
+                  ]}
+                />
+              </div>
             </div>
             <div>
               <ChartPlaceholder
@@ -137,52 +134,63 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          CASE FRAMEWORK
-          Confidential case study preview
+          CASE FRAMEWORK - Light panel for contrast
           ============================================ */}
-      <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+      <section className="section-padding bg-entro-light-neutral">
         <div className="container-wide">
           <div className="mb-12">
-            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-entro-deep-green mb-4">
               Results That Compound
             </h2>
-            <p className="text-entro-gray-600 dark:text-entro-gray-400 max-w-2xl">
+            <p className="text-entro-deep-green/70 max-w-2xl leading-relaxed">
               Our systematic approach delivers predictable, measurable growth. Here's a representative example of what we achieve for clients.
             </p>
           </div>
 
-          <CaseFramework
-            challenge="A Series B fintech platform was losing organic visibility to well-funded competitors despite a strong product. Technical issues blocked 40% of their most valuable pages from indexation."
-            approach="Complete technical remediation in 30 days. Topic cluster strategy targeting high-CPC commercial queries. Systematic internal linking architecture."
-            outcome="287% increase in organic traffic. 4.1x improvement in qualified demo requests. First page rankings for 23 high-value keywords."
-            confidential={true}
-          />
+          {/* Override styles for light panel */}
+          <div className="bg-entro-off-white border border-entro-deep-green/10 rounded-xl p-8">
+            <CaseFramework
+              challenge="A Series B fintech platform was losing organic visibility to well-funded competitors despite a strong product. Technical issues blocked 40% of their most valuable pages from indexation."
+              approach="Complete technical remediation in 30 days. Topic cluster strategy targeting high-CPC commercial queries. Systematic internal linking architecture."
+              outcome="287% increase in organic traffic. 4.1x improvement in qualified demo requests. First page rankings for 23 high-value keywords."
+              confidential={true}
+            />
+          </div>
 
           {/* Internal Links */}
-          <div className="mt-8">
-            <InternalLinkPlaceholder
-              title="See How We Work"
-              links={[
-                { label: 'FinTech Solutions', href: '/solutions/fintech/' },
-                { label: 'B2B SaaS Solutions', href: '/solutions/b2b-saas/' },
-                { label: 'About Entro', href: '/about/' },
-              ]}
-            />
+          <div className="mt-10 flex flex-wrap gap-6">
+            <Link
+              href="/solutions/fintech/"
+              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+            >
+              → FinTech Solutions
+            </Link>
+            <Link
+              href="/solutions/b2b-saas/"
+              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+            >
+              → B2B SaaS Solutions
+            </Link>
+            <Link
+              href="/about/"
+              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+            >
+              → About Entro
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ============================================
-          AUDIT PREVIEW
-          Future product wedge - SEO Readiness Score
+          AUDIT PREVIEW - Dark section
           ============================================ */}
-      <section className="section-padding">
+      <section className="section-padding bg-entro-deep-green">
         <div className="container-wide">
           <div className="mb-12">
-            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-entro-off-white mb-4">
               Know Where You Stand
             </h2>
-            <p className="text-entro-gray-600 dark:text-entro-gray-400 max-w-2xl">
+            <p className="text-entro-light-neutral/80 max-w-2xl leading-relaxed">
               Our SEO Readiness Assessment identifies the highest-impact opportunities for your organic growth.
             </p>
           </div>
@@ -206,16 +214,15 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          SOLUTIONS OVERVIEW
-          Links to vertical pages
+          SOLUTIONS OVERVIEW - Darker section
           ============================================ */}
-      <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+      <section className="section-padding bg-entro-deep-green-dark">
         <div className="container-wide">
           <div className="mb-12">
-            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-entro-off-white mb-4">
               Industry-Specific Expertise
             </h2>
-            <p className="text-entro-gray-600 dark:text-entro-gray-400 max-w-2xl">
+            <p className="text-entro-light-neutral/80 max-w-2xl leading-relaxed">
               We focus exclusively on B2B SaaS and FinTech. Deep vertical knowledge means faster results and more relevant strategies.
             </p>
           </div>
@@ -223,30 +230,30 @@ export default function HomePage() {
           <div className="grid-2">
             <Link
               href="/solutions/b2b-saas/"
-              className="group p-8 bg-white dark:bg-entro-black border border-border rounded-lg hover:border-entro-green transition-colors"
+              className="group card"
             >
-              <h3 className="text-xl font-semibold text-entro-black dark:text-white mb-2 group-hover:text-entro-green transition-colors">
+              <h3 className="text-xl font-semibold text-entro-off-white mb-3 group-hover:text-entro-primary-action transition-colors">
                 B2B SaaS
               </h3>
-              <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+              <p className="text-entro-light-neutral/70 mb-5 leading-relaxed">
                 SEO and AEO strategies for software companies targeting enterprise buyers.
               </p>
-              <span className="text-entro-green font-medium">
+              <span className="text-entro-primary-action font-medium text-sm">
                 Learn more →
               </span>
             </Link>
 
             <Link
               href="/solutions/fintech/"
-              className="group p-8 bg-white dark:bg-entro-black border border-border rounded-lg hover:border-entro-green transition-colors"
+              className="group card"
             >
-              <h3 className="text-xl font-semibold text-entro-black dark:text-white mb-2 group-hover:text-entro-green transition-colors">
+              <h3 className="text-xl font-semibold text-entro-off-white mb-3 group-hover:text-entro-primary-action transition-colors">
                 FinTech
               </h3>
-              <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+              <p className="text-entro-light-neutral/70 mb-5 leading-relaxed">
                 Organic growth strategies for financial technology platforms and services.
               </p>
-              <span className="text-entro-green font-medium">
+              <span className="text-entro-primary-action font-medium text-sm">
                 Learn more →
               </span>
             </Link>
@@ -255,10 +262,9 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          CTA SECTION
-          Pre-signup focused
+          CTA SECTION - Light panel
           ============================================ */}
-      <section className="section-padding">
+      <section className="section-padding bg-entro-deep-green">
         <div className="container-wide">
           <CTAPlaceholder variant="presignup" />
         </div>

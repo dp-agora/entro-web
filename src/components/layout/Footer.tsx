@@ -1,7 +1,7 @@
 /**
  * Footer Component
  * Full sitemap-style internal link block (SEO asset)
- * Contains all MVP pages for maximum internal linking
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import Link from 'next/link';
@@ -44,14 +44,14 @@ export function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-entro-charcoal text-entro-gray-300">
+        <footer className="bg-entro-deep-green-dark border-t border-entro-off-white/10">
             {/* Main Footer Content */}
             <div className="container-wide section-padding">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
                     {/* Brand Column */}
                     <div className="lg:col-span-1">
-                        <Logo size="md" variant="full" className="text-white mb-4" />
-                        <p className="text-sm text-entro-gray-400 max-w-xs">
+                        <Logo size="md" variant="full" className="mb-5" />
+                        <p className="text-sm text-entro-light-neutral/70 max-w-xs leading-relaxed">
                             Enterprise-grade SEO and AEO growth for VC-backed companies.
                         </p>
                     </div>
@@ -59,17 +59,17 @@ export function Footer() {
                     {/* Link Columns */}
                     {Object.entries(footerLinks).map(([key, section]) => (
                         <div key={key}>
-                            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+                            <h4 className="text-xs font-semibold text-entro-soft-green uppercase tracking-wider mb-5">
                                 {section.title}
                             </h4>
                             <ul className="space-y-3">
                                 {section.links.map((link) => (
                                     <li key={link.name}>
                                         {link.disabled ? (
-                                            <span className="text-sm text-entro-gray-500 cursor-not-allowed">
+                                            <span className="text-sm text-entro-light-neutral/40 cursor-not-allowed">
                                                 {link.name}
                                                 {link.label && (
-                                                    <span className="ml-2 text-xs text-entro-gray-600">
+                                                    <span className="ml-2 text-xs text-entro-light-neutral/30">
                                                         ({link.label})
                                                     </span>
                                                 )}
@@ -77,7 +77,7 @@ export function Footer() {
                                         ) : (
                                             <Link
                                                 href={link.href}
-                                                className="text-sm hover:text-entro-green transition-colors"
+                                                className="text-sm text-entro-light-neutral/70 hover:text-entro-primary-action transition-colors duration-200"
                                             >
                                                 {link.name}
                                             </Link>
@@ -90,33 +90,27 @@ export function Footer() {
                 </div>
 
                 {/* Divider */}
-                <div className="border-t border-entro-gray-800 mt-12 pt-8">
+                <div className="border-t border-entro-off-white/10 mt-16 pt-8">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                         {/* Copyright */}
-                        <p className="text-sm text-entro-gray-500">
+                        <p className="text-sm text-entro-light-neutral/50">
                             © {currentYear} Entro. All rights reserved.
                         </p>
 
                         {/* Legal Links */}
-                        <div className="flex gap-6">
+                        <div className="flex gap-8">
                             <Link
                                 href="#"
-                                className="text-sm text-entro-gray-500 hover:text-entro-gray-300 transition-colors"
+                                className="text-sm text-entro-light-neutral/50 hover:text-entro-light-neutral/80 transition-colors duration-200"
                             >
                                 Privacy Policy
                             </Link>
                             <Link
                                 href="#"
-                                className="text-sm text-entro-gray-500 hover:text-entro-gray-300 transition-colors"
+                                className="text-sm text-entro-light-neutral/50 hover:text-entro-light-neutral/80 transition-colors duration-200"
                             >
                                 Terms of Service
                             </Link>
-                        </div>
-
-                        {/* Internal Link Count Indicator (Dev Mode) */}
-                        <div className="hidden" data-internal-link-count="true">
-                            {/* Footer provides 8+ internal links to all MVP pages */}
-                            {/* This satisfies the ≥8 inbound link requirement when combined with contextual links */}
                         </div>
                     </div>
                 </div>

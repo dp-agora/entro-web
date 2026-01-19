@@ -2,89 +2,80 @@
 
 /* ============================================
    ENTRO DESIGN SYSTEM
-   Based on Acumen color palette
-   Premium, institutional, data-driven aesthetic
+   Acumen Palette - Dark Institutional Aesthetic
    ============================================ */
 
 :root {
-  /* Primary Colors - Acumen-inspired */
-  --entro-green: #61A328;
-  --entro-green-light: #87C456;
-  --entro-green-dark: #4A7E1F;
-  
-  /* Neutral Scale */
-  --entro-black: #111111;
-  --entro-charcoal: #1a1a1a;
-  --entro-gray-900: #222222;
-  --entro-gray-800: #333333;
-  --entro-gray-700: #444444;
-  --entro-gray-600: #666666;
-  --entro-gray-500: #888888;
-  --entro-gray-400: #aaaaaa;
-  --entro-gray-300: #cccccc;
-  --entro-gray-200: #e5e5e5;
-  --entro-gray-100: #f5f5f5;
-  --entro-white: #ffffff;
-  
+  /* Primary Colors - Acumen Palette */
+  --entro-deep-green: #2F412B;
+  --entro-primary-action: #92D051;
+
+  /* Secondary / Supporting */
+  --entro-muted-green: #629A55;
+  --entro-soft-green: #91C287;
+  --entro-off-white: #FCF9F0;
+  --entro-light-neutral: #EBEFDB;
+  --entro-blue: #5575C4;
+
+  /* Derived Colors */
+  --entro-deep-green-dark: #1F2B1C;
+  --entro-deep-green-light: #3F5439;
+
   /* Semantic Colors */
-  --entro-success: #22c55e;
-  --entro-warning: #f59e0b;
-  --entro-error: #ef4444;
-  --entro-info: #3b82f6;
-  
-  /* Background & Foreground */
-  --background: var(--entro-white);
-  --foreground: var(--entro-black);
-  --background-secondary: var(--entro-gray-100);
-  --background-tertiary: var(--entro-gray-200);
-  
+  --entro-success: #92D051;
+  --entro-warning: #D4A051;
+  --entro-error: #D05151;
+  --entro-info: #5575C4;
+
+  /* Background & Foreground - Dark Theme */
+  --background: var(--entro-deep-green);
+  --background-dark: var(--entro-deep-green-dark);
+  --background-panel: var(--entro-light-neutral);
+  --background-panel-alt: var(--entro-off-white);
+  --foreground: var(--entro-off-white);
+  --foreground-muted: rgba(235, 239, 219, 0.87);
+  --foreground-meta: var(--entro-soft-green);
+
   /* Border */
-  --border-color: var(--entro-gray-200);
-  --border-color-subtle: var(--entro-gray-100);
-  
+  --border-color: rgba(235, 239, 219, 0.15);
+  --border-color-strong: rgba(235, 239, 219, 0.25);
+
   /* Typography */
   --font-heading: var(--font-geist-sans), system-ui, sans-serif;
   --font-body: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--entro-black);
-    --foreground: var(--entro-gray-100);
-    --background-secondary: var(--entro-charcoal);
-    --background-tertiary: var(--entro-gray-900);
-    --border-color: var(--entro-gray-800);
-    --border-color-subtle: var(--entro-gray-900);
-  }
-}
-
 /* Tailwind v4 theme tokens */
 @theme inline {
+  /* Core */
   --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
+  --color-background-panel: var(--background-panel);
+  --color-background-panel-alt: var(--background-panel-alt);
   --color-foreground: var(--foreground);
-  --color-background-secondary: var(--background-secondary);
-  --color-background-tertiary: var(--background-tertiary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-meta: var(--foreground-meta);
   --color-border: var(--border-color);
-  --color-border-subtle: var(--border-color-subtle);
-  
-  --color-entro-green: var(--entro-green);
-  --color-entro-green-light: var(--entro-green-light);
-  --color-entro-green-dark: var(--entro-green-dark);
-  --color-entro-black: var(--entro-black);
-  --color-entro-charcoal: var(--entro-charcoal);
-  --color-entro-gray-900: var(--entro-gray-900);
-  --color-entro-gray-800: var(--entro-gray-800);
-  --color-entro-gray-700: var(--entro-gray-700);
-  --color-entro-gray-600: var(--entro-gray-600);
-  --color-entro-gray-500: var(--entro-gray-500);
-  --color-entro-gray-400: var(--entro-gray-400);
-  --color-entro-gray-300: var(--entro-gray-300);
-  --color-entro-gray-200: var(--entro-gray-200);
-  --color-entro-gray-100: var(--entro-gray-100);
-  --color-entro-white: var(--entro-white);
-  
+  --color-border-strong: var(--border-color-strong);
+
+  /* Acumen Palette */
+  --color-entro-deep-green: var(--entro-deep-green);
+  --color-entro-deep-green-dark: var(--entro-deep-green-dark);
+  --color-entro-deep-green-light: var(--entro-deep-green-light);
+  --color-entro-primary-action: var(--entro-primary-action);
+  --color-entro-muted-green: var(--entro-muted-green);
+  --color-entro-soft-green: var(--entro-soft-green);
+  --color-entro-off-white: var(--entro-off-white);
+  --color-entro-light-neutral: var(--entro-light-neutral);
+  --color-entro-blue: var(--entro-blue);
+
+  /* Semantic */
+  --color-entro-success: var(--entro-success);
+  --color-entro-warning: var(--entro-warning);
+  --color-entro-error: var(--entro-error);
+  --color-entro-info: var(--entro-info);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -96,7 +87,7 @@ html {
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--foreground-muted);
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -104,11 +95,17 @@ body {
 }
 
 /* Typography Scale */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  color: var(--foreground);
 }
 
 /* Link Styles */
@@ -119,19 +116,19 @@ a {
 }
 
 a:hover {
-  color: var(--entro-green);
+  color: var(--entro-primary-action);
 }
 
 /* Focus States */
 :focus-visible {
-  outline: 2px solid var(--entro-green);
+  outline: 2px solid var(--entro-primary-action);
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background: var(--entro-green);
-  color: var(--entro-white);
+  background: var(--entro-primary-action);
+  color: var(--entro-deep-green);
 }
 
 /* ============================================
@@ -140,10 +137,10 @@ a:hover {
    ============================================ */
 
 .placeholder-block {
-  border: 2px dashed var(--entro-gray-300);
-  border-radius: 8px;
+  border: 1px solid var(--border-color-strong);
+  border-radius: 12px;
   padding: 24px;
-  background: var(--background-secondary);
+  background: rgba(235, 239, 219, 0.03);
   position: relative;
 }
 
@@ -154,11 +151,11 @@ a:hover {
   left: 16px;
   background: var(--background);
   padding: 0 8px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  color: var(--entro-gray-500);
+  color: var(--entro-soft-green);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .placeholder-metric {
@@ -166,22 +163,22 @@ a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 120px;
+  min-height: 140px;
 }
 
 .placeholder-chart {
-  min-height: 300px;
+  min-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .placeholder-case-study {
-  min-height: 200px;
+  min-height: 220px;
 }
 
 .placeholder-cta {
-  min-height: 80px;
+  min-height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,29 +186,51 @@ a:hover {
 
 /* Internal Link Placeholder */
 .internal-link-zone {
-  border-left: 3px solid var(--entro-green);
+  border-left: 3px solid var(--entro-primary-action);
   padding-left: 16px;
-  margin: 16px 0;
-  background: linear-gradient(90deg, rgba(97, 163, 40, 0.05) 0%, transparent 100%);
+  margin: 20px 0;
+  background: linear-gradient(90deg, rgba(146, 208, 81, 0.06) 0%, transparent 100%);
 }
 
-/* Content Depth Indicator */
-.content-depth-indicator {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--entro-charcoal);
-  color: var(--entro-white);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  z-index: 100;
-  display: none;
+/* ============================================
+   SECTION STYLES
+   Alternating panels for visual rhythm
+   ============================================ */
+
+.section-dark {
+  background: var(--entro-deep-green);
 }
 
-[data-dev-mode="true"] .content-depth-indicator {
-  display: block;
+.section-darker {
+  background: var(--entro-deep-green-dark);
+}
+
+.section-panel {
+  background: var(--entro-light-neutral);
+  color: var(--entro-deep-green);
+}
+
+.section-panel h1,
+.section-panel h2,
+.section-panel h3,
+.section-panel h4,
+.section-panel h5,
+.section-panel h6 {
+  color: var(--entro-deep-green);
+}
+
+.section-panel-alt {
+  background: var(--entro-off-white);
+  color: var(--entro-deep-green);
+}
+
+.section-panel-alt h1,
+.section-panel-alt h2,
+.section-panel-alt h3,
+.section-panel-alt h4,
+.section-panel-alt h5,
+.section-panel-alt h6 {
+  color: var(--entro-deep-green);
 }
 
 /* ============================================
@@ -237,26 +256,26 @@ a:hover {
 }
 
 .section-padding {
-  padding-top: 80px;
-  padding-bottom: 80px;
+  padding-top: 96px;
+  padding-bottom: 96px;
 }
 
 .section-padding-sm {
-  padding-top: 48px;
-  padding-bottom: 48px;
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 
 /* Grid Layouts */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
 
 .grid-4 {
@@ -266,8 +285,21 @@ a:hover {
 }
 
 @media (max-width: 768px) {
-  .grid-2, .grid-3, .grid-4 {
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .section-padding {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .section-padding-sm {
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 }
 
@@ -278,4 +310,59 @@ a:hover {
 
 .transition-slow {
   transition: all 0.3s ease;
+}
+
+/* ============================================
+   CARD STYLES
+   Bordered containers on dark backgrounds
+   ============================================ */
+
+.card {
+  background: rgba(235, 239, 219, 0.04);
+  border: 1px solid var(--border-color-strong);
+  border-radius: 12px;
+  padding: 32px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--entro-primary-action);
+  background: rgba(235, 239, 219, 0.06);
+}
+
+.card-solid {
+  background: var(--entro-light-neutral);
+  border: none;
+  border-radius: 12px;
+  padding: 32px;
+  color: var(--entro-deep-green);
+}
+
+.card-solid h1,
+.card-solid h2,
+.card-solid h3,
+.card-solid h4 {
+  color: var(--entro-deep-green);
+}
+
+/* ============================================
+   METRIC HIGHLIGHT STYLES
+   ============================================ */
+
+.metric-value {
+  color: var(--entro-primary-action);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.metric-delta {
+  color: var(--entro-muted-green);
+  font-size: 0.875rem;
+}
+
+.metric-label {
+  color: var(--entro-soft-green);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
