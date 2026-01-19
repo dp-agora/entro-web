@@ -5,15 +5,12 @@
  * Purpose: Credibility, team, philosophy
  * Primary CTA: Pre-signup
  * 
- * SEO Requirements:
- * - Content depth: 800-1500 words
- * - Internal links: ≥8 to methodology, services, solutions
- * - Supports differentiation narrative
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import { Button } from '@/components/ui/Button';
 import {
     MetricBlock,
     InternalLinkPlaceholder,
@@ -39,28 +36,28 @@ export default function AboutPage() {
             </div>
 
             {/* Hero */}
-            <section className="section-padding-sm">
+            <section className="section-padding-sm bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-off-white mb-6">
                             Systematic Organic Growth
                         </h1>
-                        <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400">
+                        <p className="text-xl text-entro-light-neutral/80 leading-relaxed">
                             We bring the rigor of enterprise SEO consultancies to growth-stage companies—with a smaller team, higher-touch support, and faster iteration cycles.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Philosophy */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Philosophy - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
                     <div className="grid md:grid-cols-2 gap-16">
                         <div>
-                            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                            <h2 className="text-3xl font-bold text-entro-deep-green mb-6">
                                 Our Philosophy
                             </h2>
-                            <div className="space-y-4 text-entro-gray-600 dark:text-entro-gray-400">
+                            <div className="space-y-5 text-entro-deep-green/80 leading-relaxed">
                                 <p>
                                     Organic search is not a marketing channel—it's a compounding asset. Every page you rank, every backlink you earn, every topic cluster you build contributes to a durable competitive moat.
                                 </p>
@@ -73,7 +70,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Internal Links */}
-                            <div className="mt-8">
+                            <div className="mt-10 bg-entro-off-white p-6 rounded-xl border border-entro-deep-green/10">
                                 <InternalLinkPlaceholder
                                     title="How We Work"
                                     links={[
@@ -86,7 +83,7 @@ export default function AboutPage() {
                         </div>
 
                         <div>
-                            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                            <h2 className="text-3xl font-bold text-entro-deep-green mb-6">
                                 Why Entro
                             </h2>
                             <div className="space-y-6">
@@ -108,11 +105,11 @@ export default function AboutPage() {
                                         description: 'We show our work. Clear reporting, visible methodologies, and accountable outcomes.',
                                     },
                                 ].map((item) => (
-                                    <div key={item.title} className="border-l-2 border-entro-green pl-4">
-                                        <h3 className="font-semibold text-entro-black dark:text-white mb-1">
+                                    <div key={item.title} className="border-l-3 border-entro-primary-action pl-5 py-1">
+                                        <h3 className="font-semibold text-entro-deep-green mb-1">
                                             {item.title}
                                         </h3>
-                                        <p className="text-sm text-entro-gray-600 dark:text-entro-gray-400">
+                                        <p className="text-sm text-entro-deep-green/70 leading-relaxed">
                                             {item.description}
                                         </p>
                                     </div>
@@ -123,17 +120,17 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Content Placeholder for Team/Story */}
-            <section className="section-padding">
+            {/* Content Placeholder for Team/Story - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-narrow">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-6">
                         Our Story
                     </h2>
 
                     <ContentPlaceholder wordCountTarget={800} sections={3} />
 
-                    <div className="mt-8 p-6 bg-entro-gray-100 dark:bg-entro-charcoal rounded-lg border-l-4 border-entro-green">
-                        <p className="text-sm text-entro-gray-600 dark:text-entro-gray-400 italic">
+                    <div className="mt-10 p-6 bg-entro-deep-green-dark rounded-xl border-l-4 border-entro-primary-action">
+                        <p className="text-sm text-entro-light-neutral/70 italic leading-relaxed">
                             Team bios, founder story, and company background will be added here. This section supports E-E-A-T signals and builds trust with potential clients.
                         </p>
                     </div>
@@ -141,7 +138,7 @@ export default function AboutPage() {
             </section>
 
             {/* Metrics */}
-            <section className="section-padding-sm bg-entro-gray-100 dark:bg-entro-charcoal">
+            <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
                 <div className="container-wide">
                     <div className="grid-4">
                         <MetricBlock
@@ -176,10 +173,10 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Values */}
-            <section className="section-padding">
+            {/* Values - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-12 text-center">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-14 text-center">
                         How We Operate
                     </h2>
 
@@ -200,12 +197,12 @@ export default function AboutPage() {
                         ].map((value) => (
                             <div
                                 key={value.title}
-                                className="p-8 bg-entro-gray-100 dark:bg-entro-charcoal rounded-lg text-center"
+                                className="card text-center"
                             >
-                                <h3 className="text-xl font-semibold text-entro-black dark:text-white mb-3">
+                                <h3 className="text-xl font-semibold text-entro-off-white mb-4">
                                     {value.title}
                                 </h3>
-                                <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                                <p className="text-entro-light-neutral/70 leading-relaxed">
                                     {value.description}
                                 </p>
                             </div>
@@ -214,32 +211,36 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Cross-Links */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Cross-Links - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
                     <div className="grid-2">
-                        <InternalLinkPlaceholder
-                            title="Our Work"
-                            links={[
-                                { label: 'All Services', href: '/services/' },
-                                { label: 'Technical SEO', href: '/methodology/technical-seo/' },
-                                { label: 'AEO Optimization', href: '/methodology/aeo-optimization/' },
-                            ]}
-                        />
-                        <InternalLinkPlaceholder
-                            title="Industries We Serve"
-                            links={[
-                                { label: 'B2B SaaS', href: '/solutions/b2b-saas/' },
-                                { label: 'FinTech', href: '/solutions/fintech/' },
-                                { label: 'Get Started', href: '/get-started/' },
-                            ]}
-                        />
+                        <div className="bg-entro-off-white p-8 rounded-xl border border-entro-deep-green/10">
+                            <InternalLinkPlaceholder
+                                title="Our Work"
+                                links={[
+                                    { label: 'All Services', href: '/services/' },
+                                    { label: 'Technical SEO', href: '/methodology/technical-seo/' },
+                                    { label: 'AEO Optimization', href: '/methodology/aeo-optimization/' },
+                                ]}
+                            />
+                        </div>
+                        <div className="bg-entro-off-white p-8 rounded-xl border border-entro-deep-green/10">
+                            <InternalLinkPlaceholder
+                                title="Industries We Serve"
+                                links={[
+                                    { label: 'B2B SaaS', href: '/solutions/b2b-saas/' },
+                                    { label: 'FinTech', href: '/solutions/fintech/' },
+                                    { label: 'Get Started', href: '/get-started/' },
+                                ]}
+                            />
+                        </div>
                     </div>
                 </div>
             </section>
 
             {/* CTA */}
-            <section className="section-padding">
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
                     <CTAPlaceholder variant="presignup" />
                 </div>

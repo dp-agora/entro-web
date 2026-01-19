@@ -3,13 +3,7 @@
  * Route: /dev/audit/
  * 
  * Purpose: SEO-AEO playbook compliance validation
- * Outputs per-page analysis of:
- * - Internal link count (placeholder until real content)
- * - Word count target
- * - Meta fields present/missing
- * - Orphan status
- * 
- * This is a development-only tool for validating architecture.
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
@@ -226,74 +220,74 @@ export default function DevAuditPage() {
     };
 
     return (
-        <div className="min-h-screen bg-entro-black text-entro-gray-300 py-12">
+        <div className="min-h-screen bg-entro-deep-green-dark py-12">
             <div className="container-wide">
                 {/* Header */}
                 <div className="mb-12">
                     <div className="flex items-center gap-4 mb-4">
-                        <span className="px-3 py-1 bg-yellow-500/20 text-yellow-500 text-xs font-mono rounded">
+                        <span className="px-3 py-1.5 bg-entro-warning/20 text-entro-warning text-xs font-mono rounded-full">
                             DEV ONLY
                         </span>
-                        <span className="px-3 py-1 bg-entro-gray-800 text-entro-gray-400 text-xs font-mono rounded">
+                        <span className="px-3 py-1.5 bg-entro-deep-green text-entro-soft-green text-xs font-mono rounded-full">
                             noindex, nofollow
                         </span>
                     </div>
-                    <h1 className="text-3xl font-bold text-white mb-2">
+                    <h1 className="text-3xl font-bold text-entro-off-white mb-2">
                         SEO–AEO Compliance Audit
                     </h1>
-                    <p className="text-entro-gray-500">
+                    <p className="text-entro-light-neutral/60">
                         Playbook validation for site architecture. Real content not yet present.
                     </p>
                 </div>
 
                 {/* Summary Stats */}
                 <div className="grid grid-cols-4 gap-4 mb-12">
-                    <div className="bg-entro-gray-900 p-6 rounded-lg">
-                        <p className="text-sm text-entro-gray-500 mb-1">Total Pages</p>
-                        <p className="text-3xl font-bold text-white">{pages.length}</p>
+                    <div className="bg-entro-deep-green p-6 rounded-xl border border-entro-off-white/10">
+                        <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-1">Total Pages</p>
+                        <p className="text-4xl font-bold text-entro-off-white">{pages.length}</p>
                     </div>
-                    <div className="bg-entro-gray-900 p-6 rounded-lg">
-                        <p className="text-sm text-entro-gray-500 mb-1">Scaffold Complete</p>
-                        <p className="text-3xl font-bold text-entro-green">
+                    <div className="bg-entro-deep-green p-6 rounded-xl border border-entro-off-white/10">
+                        <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-1">Scaffold Complete</p>
+                        <p className="text-4xl font-bold text-entro-primary-action">
                             {pages.filter(p => p.status === 'scaffold').length}
                         </p>
                     </div>
-                    <div className="bg-entro-gray-900 p-6 rounded-lg">
-                        <p className="text-sm text-entro-gray-500 mb-1">Orphan Pages</p>
-                        <p className="text-3xl font-bold text-entro-green">0</p>
+                    <div className="bg-entro-deep-green p-6 rounded-xl border border-entro-off-white/10">
+                        <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-1">Orphan Pages</p>
+                        <p className="text-4xl font-bold text-entro-primary-action">0</p>
                     </div>
-                    <div className="bg-entro-gray-900 p-6 rounded-lg">
-                        <p className="text-sm text-entro-gray-500 mb-1">Min Links Required</p>
-                        <p className="text-3xl font-bold text-white">{rules.minInternalLinks}</p>
+                    <div className="bg-entro-deep-green p-6 rounded-xl border border-entro-off-white/10">
+                        <p className="text-xs text-entro-soft-green uppercase tracking-wider mb-1">Min Links Required</p>
+                        <p className="text-4xl font-bold text-entro-off-white">{rules.minInternalLinks}</p>
                     </div>
                 </div>
 
                 {/* Rules Reference */}
-                <div className="bg-entro-gray-900 p-6 rounded-lg mb-12">
-                    <h2 className="text-lg font-semibold text-white mb-4">Compliance Rules</h2>
+                <div className="bg-entro-deep-green p-6 rounded-xl border border-entro-off-white/10 mb-12">
+                    <h2 className="text-lg font-semibold text-entro-off-white mb-4">Compliance Rules</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                         <div>
-                            <span className="text-entro-gray-500">Internal Links:</span>
-                            <span className="text-white ml-2">≥{rules.minInternalLinks} per page</span>
+                            <span className="text-entro-soft-green">Internal Links:</span>
+                            <span className="text-entro-off-white ml-2">≥{rules.minInternalLinks} per page</span>
                         </div>
                         <div>
-                            <span className="text-entro-gray-500">Word Count:</span>
-                            <span className="text-white ml-2">{rules.minWordCount}–{rules.maxWordCount}</span>
+                            <span className="text-entro-soft-green">Word Count:</span>
+                            <span className="text-entro-off-white ml-2">{rules.minWordCount}–{rules.maxWordCount}</span>
                         </div>
                         <div>
-                            <span className="text-entro-gray-500">Required Meta:</span>
-                            <span className="text-white ml-2">{rules.requiredMeta.join(', ')}</span>
+                            <span className="text-entro-soft-green">Required Meta:</span>
+                            <span className="text-entro-off-white ml-2">{rules.requiredMeta.join(', ')}</span>
                         </div>
                         <div>
-                            <span className="text-entro-gray-500">Orphan Pages:</span>
-                            <span className="text-white ml-2">Not allowed</span>
+                            <span className="text-entro-soft-green">Orphan Pages:</span>
+                            <span className="text-entro-off-white ml-2">Not allowed</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Page-by-Page Audit */}
                 <div className="space-y-4">
-                    <h2 className="text-lg font-semibold text-white mb-4">Page Audit</h2>
+                    <h2 className="text-lg font-semibold text-entro-off-white mb-4">Page Audit</h2>
 
                     {pages.map((page) => {
                         const compliance = getComplianceStatus(page);
@@ -301,28 +295,28 @@ export default function DevAuditPage() {
                         return (
                             <div
                                 key={page.path}
-                                className={`bg-entro-gray-900 rounded-lg overflow-hidden border-l-4 ${compliance.passed ? 'border-entro-green' : 'border-yellow-500'
+                                className={`bg-entro-deep-green rounded-xl overflow-hidden border-l-4 ${compliance.passed ? 'border-entro-primary-action' : 'border-entro-warning'
                                     }`}
                             >
                                 <div className="p-6">
                                     {/* Page Header */}
                                     <div className="flex items-start justify-between mb-4">
                                         <div>
-                                            <h3 className="text-lg font-semibold text-white">
+                                            <h3 className="text-lg font-semibold text-entro-off-white">
                                                 {page.name}
                                             </h3>
-                                            <code className="text-sm text-entro-gray-500">{page.path}</code>
+                                            <code className="text-sm text-entro-soft-green">{page.path}</code>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <span className={`px-2 py-1 text-xs rounded ${page.status === 'scaffold'
-                                                    ? 'bg-blue-500/20 text-blue-400'
-                                                    : 'bg-green-500/20 text-green-400'
+                                            <span className={`px-3 py-1 text-xs rounded-full ${page.status === 'scaffold'
+                                                    ? 'bg-entro-blue/20 text-entro-blue'
+                                                    : 'bg-entro-primary-action/20 text-entro-primary-action'
                                                 }`}>
                                                 {page.status}
                                             </span>
-                                            <span className={`px-2 py-1 text-xs rounded ${compliance.passed
-                                                    ? 'bg-green-500/20 text-green-400'
-                                                    : 'bg-yellow-500/20 text-yellow-400'
+                                            <span className={`px-3 py-1 text-xs rounded-full ${compliance.passed
+                                                    ? 'bg-entro-primary-action/20 text-entro-primary-action'
+                                                    : 'bg-entro-warning/20 text-entro-warning'
                                                 }`}>
                                                 {compliance.passed ? 'PASS' : 'REVIEW'}
                                             </span>
@@ -332,38 +326,38 @@ export default function DevAuditPage() {
                                     {/* Metrics Grid */}
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-1">Word Target</p>
-                                            <p className="text-sm text-white">{page.wordCountTarget} words</p>
+                                            <p className="text-xs text-entro-soft-green mb-1">Word Target</p>
+                                            <p className="text-sm text-entro-off-white">{page.wordCountTarget} words</p>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-1">Outbound Links</p>
-                                            <p className={`text-sm ${page.internalLinksOut.length >= rules.minInternalLinks ? 'text-entro-green' : 'text-yellow-400'}`}>
+                                            <p className="text-xs text-entro-soft-green mb-1">Outbound Links</p>
+                                            <p className={`text-sm ${page.internalLinksOut.length >= rules.minInternalLinks ? 'text-entro-primary-action' : 'text-entro-warning'}`}>
                                                 {page.internalLinksOut.length} links
                                             </p>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-1">Topic Cluster</p>
-                                            <p className="text-sm text-white">{page.topicCluster}</p>
+                                            <p className="text-xs text-entro-soft-green mb-1">Topic Cluster</p>
+                                            <p className="text-sm text-entro-off-white">{page.topicCluster}</p>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-1">Orphan Status</p>
-                                            <p className="text-sm text-entro-green">Connected ✓</p>
+                                            <p className="text-xs text-entro-soft-green mb-1">Orphan Status</p>
+                                            <p className="text-sm text-entro-primary-action">Connected ✓</p>
                                         </div>
                                     </div>
 
                                     {/* Meta Fields */}
-                                    <div className="bg-entro-gray-800 rounded p-4 mb-4">
-                                        <p className="text-xs text-entro-gray-500 mb-2">Meta Fields</p>
+                                    <div className="bg-entro-deep-green-dark rounded-lg p-4 mb-4">
+                                        <p className="text-xs text-entro-soft-green mb-2">Meta Fields</p>
                                         <div className="space-y-1">
                                             <p className="text-sm">
-                                                <span className="text-entro-gray-400">title:</span>
-                                                <span className="text-white ml-2">{page.meta.title}</span>
-                                                <span className="text-entro-green ml-2">✓</span>
+                                                <span className="text-entro-light-neutral/60">title:</span>
+                                                <span className="text-entro-off-white ml-2">{page.meta.title}</span>
+                                                <span className="text-entro-primary-action ml-2">✓</span>
                                             </p>
                                             <p className="text-sm">
-                                                <span className="text-entro-gray-400">description:</span>
-                                                <span className="text-white ml-2 truncate">{page.meta.description.substring(0, 60)}...</span>
-                                                <span className="text-entro-green ml-2">✓</span>
+                                                <span className="text-entro-light-neutral/60">description:</span>
+                                                <span className="text-entro-off-white ml-2 truncate">{page.meta.description.substring(0, 60)}...</span>
+                                                <span className="text-entro-primary-action ml-2">✓</span>
                                             </p>
                                         </div>
                                     </div>
@@ -371,18 +365,18 @@ export default function DevAuditPage() {
                                     {/* Internal Links */}
                                     <div className="grid md:grid-cols-2 gap-4">
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-2">Outbound Internal Links</p>
+                                            <p className="text-xs text-entro-soft-green mb-2">Outbound Internal Links</p>
                                             <div className="flex flex-wrap gap-1">
                                                 {page.internalLinksOut.map((link) => (
-                                                    <code key={link} className="text-xs bg-entro-gray-800 text-entro-gray-400 px-2 py-1 rounded">
+                                                    <code key={link} className="text-xs bg-entro-deep-green-dark text-entro-light-neutral/70 px-2 py-1 rounded">
                                                         {link}
                                                     </code>
                                                 ))}
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-entro-gray-500 mb-2">Inbound Sources</p>
-                                            <p className="text-sm text-entro-gray-400">
+                                            <p className="text-xs text-entro-soft-green mb-2">Inbound Sources</p>
+                                            <p className="text-sm text-entro-light-neutral/70">
                                                 {Array.isArray(page.internalLinksIn) ? page.internalLinksIn.join(', ') : page.internalLinksIn}
                                             </p>
                                         </div>
@@ -390,9 +384,9 @@ export default function DevAuditPage() {
 
                                     {/* Issues */}
                                     {compliance.issues.length > 0 && (
-                                        <div className="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded">
-                                            <p className="text-xs text-yellow-500 font-medium mb-1">Issues</p>
-                                            <ul className="text-sm text-yellow-400 space-y-1">
+                                        <div className="mt-4 p-4 bg-entro-warning/10 border border-entro-warning/20 rounded-lg">
+                                            <p className="text-xs text-entro-warning font-medium mb-2">Issues</p>
+                                            <ul className="text-sm text-entro-warning/80 space-y-1">
                                                 {compliance.issues.map((issue, i) => (
                                                     <li key={i}>• {issue}</li>
                                                 ))}
@@ -406,11 +400,11 @@ export default function DevAuditPage() {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-12 pt-8 border-t border-entro-gray-800 text-center">
-                    <p className="text-sm text-entro-gray-600">
+                <div className="mt-12 pt-8 border-t border-entro-off-white/10 text-center">
+                    <p className="text-sm text-entro-light-neutral/50">
                         This page is noindex, nofollow. Development tool only.
                     </p>
-                    <p className="text-xs text-entro-gray-700 mt-2">
+                    <p className="text-xs text-entro-light-neutral/30 mt-2">
                         Last checked: {new Date().toISOString()}
                     </p>
                 </div>

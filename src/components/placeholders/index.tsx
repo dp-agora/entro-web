@@ -36,7 +36,7 @@ export function MetricBlock({
     };
 
     return (
-        <div className="placeholder-block placeholder-metric" data-placeholder-type="metric">
+        <div className="bg-entro-deep-green-light/40 border border-entro-off-white/20 rounded-xl p-6 shadow-md relative" data-placeholder-type="metric">
             {illustrative && (
                 <span className="absolute top-3 right-3 text-[10px] text-entro-soft-green/60 bg-entro-deep-green-light/50 px-2 py-0.5 rounded uppercase tracking-wider">
                     Illustrative
@@ -349,9 +349,9 @@ export function InternalLinkPlaceholder({
                     <li key={link.href}>
                         <a
                             href={link.href}
-                            className="text-entro-primary-action hover:text-entro-soft-green transition-colors duration-200 text-sm font-medium inline-flex items-center gap-2"
+                            className="internal-link-light text-sm inline-flex items-center gap-2"
                         >
-                            <span className="text-entro-muted-green">→</span>
+                            <span className="text-entro-blue no-underline">→</span>
                             {link.label}
                         </a>
                     </li>

@@ -31,9 +31,9 @@ export default function HomePage() {
   return (
     <div>
       {/* ============================================
-          HERO SECTION - Dark background
+          HERO SECTION - Dark background, reduced padding
           ============================================ */}
-      <section className="section-padding bg-entro-deep-green">
+      <section className="section-hero bg-entro-deep-green">
         <div className="container-wide">
           <div className="max-w-3xl">
             <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-entro-off-white mb-6 leading-[1.1]">
@@ -134,21 +134,65 @@ export default function HomePage() {
       </section>
 
       {/* ============================================
-          CASE FRAMEWORK - Light panel for contrast
+          FOCUS AREAS - Light section for contrast
           ============================================ */}
       <section className="section-padding bg-entro-light-neutral">
         <div className="container-wide">
-          <div className="mb-12">
+          <div className="mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-entro-deep-green mb-4">
-              Results That Compound
+              What We Do
             </h2>
             <p className="text-entro-deep-green/70 max-w-2xl leading-relaxed">
+              Two complementary disciplines that drive sustainable organic growth.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <Link
+              href="/methodology/technical-seo/"
+              className="group p-8 bg-entro-off-white border border-entro-deep-green/10 rounded-xl hover:border-entro-muted-green/50 hover:shadow-lg transition-all duration-200"
+            >
+              <h3 className="text-xl font-semibold text-entro-deep-green mb-3 group-hover:text-entro-muted-green transition-colors">
+                Technical SEO
+              </h3>
+              <p className="text-entro-deep-green/70 mb-4 leading-relaxed">
+                Complete technical foundation: crawlability, indexation, Core Web Vitals, and site architecture.
+              </p>
+              <span className="internal-link text-sm">View methodology →</span>
+            </Link>
+
+            <Link
+              href="/methodology/aeo-optimization/"
+              className="group p-8 bg-entro-off-white border border-entro-deep-green/10 rounded-xl hover:border-entro-muted-green/50 hover:shadow-lg transition-all duration-200"
+            >
+              <h3 className="text-xl font-semibold text-entro-deep-green mb-3 group-hover:text-entro-muted-green transition-colors">
+                AEO Optimization
+              </h3>
+              <p className="text-entro-deep-green/70 mb-4 leading-relaxed">
+                AI Overview visibility, featured snippets, and structured data for the AI-first search era.
+              </p>
+              <span className="internal-link text-sm">View methodology →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================
+          CASE FRAMEWORK - Dark section
+          ============================================ */}
+      <section className="section-padding bg-entro-deep-green">
+        <div className="container-wide">
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-entro-off-white mb-4">
+              Results That Compound
+            </h2>
+            <p className="text-entro-light-neutral/80 max-w-2xl leading-relaxed">
               Our systematic approach delivers predictable, measurable growth. Here's a representative example of what we achieve for clients.
             </p>
           </div>
 
-          {/* Override styles for light panel */}
-          <div className="bg-entro-off-white border border-entro-deep-green/10 rounded-xl p-8">
+          {/* Case study card */}
+          <div className="bg-entro-deep-green-light/40 border border-entro-off-white/15 rounded-xl p-8">
             <CaseFramework
               challenge="A Series B fintech platform was losing organic visibility to well-funded competitors despite a strong product. Technical issues blocked 40% of their most valuable pages from indexation."
               approach="Complete technical remediation in 30 days. Topic cluster strategy targeting high-CPC commercial queries. Systematic internal linking architecture."
@@ -161,19 +205,19 @@ export default function HomePage() {
           <div className="mt-10 flex flex-wrap gap-6">
             <Link
               href="/solutions/fintech/"
-              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+              className="internal-link-light"
             >
               → FinTech Solutions
             </Link>
             <Link
               href="/solutions/b2b-saas/"
-              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+              className="internal-link-light"
             >
               → B2B SaaS Solutions
             </Link>
             <Link
               href="/about/"
-              className="text-entro-muted-green hover:text-entro-deep-green font-medium transition-colors"
+              className="internal-link-light"
             >
               → About Entro
             </Link>

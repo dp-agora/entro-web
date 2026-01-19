@@ -12,9 +12,9 @@ interface LogoProps {
 }
 
 const sizeMap = {
-  sm: { icon: 28, text: 'text-lg' },
-  md: { icon: 36, text: 'text-xl' },
-  lg: { icon: 44, text: 'text-2xl' },
+  sm: { icon: 32, text: 'text-lg font-bold' },
+  md: { icon: 42, text: 'text-xl font-bold' },
+  lg: { icon: 52, text: 'text-2xl font-bold' },
 };
 
 export function Logo({
@@ -37,7 +37,7 @@ export function Logo({
       />
 
       {variant === 'full' && (
-        <span className={`font-semibold tracking-tight text-entro-off-white ${textSize}`}>
+        <span className={`tracking-tight text-entro-off-white ${textSize}`}>
           Entro
         </span>
       )}

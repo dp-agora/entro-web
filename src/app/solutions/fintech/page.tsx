@@ -2,14 +2,8 @@
  * FINTECH SOLUTIONS PAGE
  * Route: /solutions/fintech/
  * 
- * Purpose: Vertical landing page for FinTech companies
- * Primary CTA: Pre-signup (stronger push)
- * Secondary CTA: Book a Discovery Call (visible but secondary)
- * 
- * SEO Requirements:
- * - Content depth: 800-1500 words
- * - Internal links: ≥8 to/from methodology, services, other solutions
- * - Supports topic cluster: SEO/AEO for FinTech
+ * Vertical landing page for FinTech companies
+ * Dark institutional aesthetic with Acumen palette
  */
 
 import { Metadata } from 'next';
@@ -21,7 +15,6 @@ import {
     ChartPlaceholder,
     BeforeAfterCard,
     CaseFramework,
-    AuditOutputPreview,
     InternalLinkPlaceholder,
     CTAPlaceholder,
     ContentPlaceholder,
@@ -46,16 +39,16 @@ export default function FinTechPage() {
             </div>
 
             {/* Hero */}
-            <section className="section-padding-sm">
+            <section className="section-padding-sm bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="max-w-3xl">
-                        <span className="text-sm font-medium text-entro-green uppercase tracking-wider mb-4 block">
+                        <span className="text-xs font-semibold text-entro-primary-action uppercase tracking-wider mb-4 block">
                             Solutions
                         </span>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-black dark:text-white mb-6">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-entro-off-white mb-6">
                             SEO & AEO for FinTech
                         </h1>
-                        <p className="text-xl text-entro-gray-600 dark:text-entro-gray-400 mb-8">
+                        <p className="text-xl text-entro-light-neutral/80 mb-10 leading-relaxed">
                             Compliant, trust-building organic growth strategies for financial technology companies. Convert high-intent searchers into qualified applications and accounts.
                         </p>
                         <div className="flex flex-wrap gap-4">
@@ -70,8 +63,8 @@ export default function FinTechPage() {
                 </div>
             </section>
 
-            {/* FinTech-Specific Metrics */}
-            <section className="section-padding-sm border-b border-border">
+            {/* Metrics */}
+            <section className="section-padding-sm bg-entro-deep-green-dark border-y border-entro-off-white/10">
                 <div className="container-wide">
                     <div className="grid-4">
                         <MetricBlock label="Application Lift" value="234" unit="%" delta="from organic" />
@@ -82,18 +75,18 @@ export default function FinTechPage() {
                 </div>
             </section>
 
-            {/* FinTech SEO Challenges */}
-            <section className="section-padding">
+            {/* FinTech SEO Challenges - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-narrow">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                    <h2 className="text-3xl font-bold text-entro-deep-green mb-6">
                         The FinTech SEO Challenge
                     </h2>
 
-                    <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
-                        <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                    <div className="prose prose-lg max-w-none text-entro-deep-green/80 leading-relaxed mb-10">
+                        <p>
                             FinTech companies operate in one of the most competitive and regulated search environments. Google's YMYL (Your Money or Your Life) standards mean heightened E-E-A-T requirements, while compliance constraints limit content velocity.
                         </p>
-                        <p className="text-entro-gray-600 dark:text-entro-gray-400">
+                        <p>
                             Many FinTech brands struggle to balance trust-building content with conversion-focused copy. Others fail to capture the educational queries that build awareness before users are ready to open an account.
                         </p>
                     </div>
@@ -102,10 +95,10 @@ export default function FinTechPage() {
                 </div>
             </section>
 
-            {/* FinTech-Specific Approach */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* FinTech-Specific Approach - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-12">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-12">
                         Our FinTech Approach
                     </h2>
 
@@ -134,17 +127,17 @@ export default function FinTechPage() {
                         ].map((approach) => (
                             <div
                                 key={approach.title}
-                                className="p-8 bg-white dark:bg-entro-black border border-border rounded-lg"
+                                className="card"
                             >
-                                <h3 className="text-xl font-semibold text-entro-black dark:text-white mb-3">
+                                <h3 className="text-xl font-semibold text-entro-off-white mb-3">
                                     {approach.title}
                                 </h3>
-                                <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+                                <p className="text-entro-light-neutral/70 mb-5 leading-relaxed">
                                     {approach.description}
                                 </p>
                                 <Link
                                     href={approach.link.href}
-                                    className="text-entro-green font-medium hover:text-entro-green-dark transition-colors"
+                                    className="text-entro-primary-action font-medium hover:text-entro-soft-green transition-colors"
                                 >
                                     {approach.link.label} →
                                 </Link>
@@ -154,25 +147,27 @@ export default function FinTechPage() {
                 </div>
             </section>
 
-            {/* Case Framework */}
-            <section className="section-padding">
+            {/* Case Framework - Light panel */}
+            <section className="section-padding bg-entro-light-neutral">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-8">
+                    <h2 className="text-3xl font-bold text-entro-deep-green mb-10">
                         FinTech Case Study
                     </h2>
-                    <CaseFramework
-                        challenge="Series C neobank with strong product but minimal organic visibility. Competitors dominating high-value comparison queries. E-E-A-T signals insufficient for YMYL content. Compliance team blocking 70% of proposed content."
-                        approach="Built compliant content workflow with pre-approved topic frameworks. Created expert author program with verified financial credentials. Implemented comprehensive schema markup for trust signals. Developed educational content hub with 50+ guides."
-                        outcome="4.1x organic traffic growth in 12 months. Now ranking top 3 for 18 high-CPC comparison queries. Organic accounts increased 234%. Content approval rate improved to 94%."
-                        confidential={true}
-                    />
+                    <div className="bg-entro-off-white border border-entro-deep-green/10 rounded-xl p-8">
+                        <CaseFramework
+                            challenge="Series C neobank with strong product but minimal organic visibility. Competitors dominating high-value comparison queries. E-E-A-T signals insufficient for YMYL content. Compliance team blocking 70% of proposed content."
+                            approach="Built compliant content workflow with pre-approved topic frameworks. Created expert author program with verified financial credentials. Implemented comprehensive schema markup for trust signals. Developed educational content hub with 50+ guides."
+                            outcome="4.1x organic traffic growth in 12 months. Now ranking top 3 for 18 high-CPC comparison queries. Organic accounts increased 234%. Content approval rate improved to 94%."
+                            confidential={true}
+                        />
+                    </div>
                 </div>
             </section>
 
-            {/* Before/After */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            {/* Before/After - Darker section */}
+            <section className="section-padding bg-entro-deep-green-dark">
                 <div className="container-wide">
-                    <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-8">
+                    <h2 className="text-3xl font-bold text-entro-off-white mb-10">
                         FinTech Client Results
                     </h2>
                     <div className="grid-3">
@@ -198,18 +193,18 @@ export default function FinTechPage() {
                 </div>
             </section>
 
-            {/* YMYL & Compliance Section */}
-            <section className="section-padding">
+            {/* YMYL & Compliance Section - Dark section */}
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
                     <div className="grid md:grid-cols-2 gap-12 items-center">
                         <div>
-                            <h2 className="text-3xl font-bold text-entro-black dark:text-white mb-6">
+                            <h2 className="text-3xl font-bold text-entro-off-white mb-6">
                                 YMYL-Compliant Growth
                             </h2>
-                            <p className="text-entro-gray-600 dark:text-entro-gray-400 mb-4">
+                            <p className="text-entro-light-neutral/70 mb-6 leading-relaxed">
                                 Financial content faces Google's highest scrutiny. Our methodology is built specifically for YMYL requirements, ensuring every page meets E-E-A-T standards while driving business results.
                             </p>
-                            <ul className="space-y-3">
+                            <ul className="space-y-4">
                                 {[
                                     'Expert author verification and schema',
                                     'Editorial policy and fact-checking workflows',
@@ -217,8 +212,8 @@ export default function FinTechPage() {
                                     'Compliance review integration',
                                     'Trust signal optimization',
                                 ].map((item) => (
-                                    <li key={item} className="flex items-center gap-2 text-entro-gray-600 dark:text-entro-gray-400">
-                                        <span className="w-2 h-2 bg-entro-green rounded-full" />
+                                    <li key={item} className="flex items-center gap-3 text-entro-light-neutral/80">
+                                        <span className="w-2 h-2 bg-entro-primary-action rounded-full" />
                                         {item}
                                     </li>
                                 ))}
@@ -230,7 +225,7 @@ export default function FinTechPage() {
             </section>
 
             {/* Cross-Links */}
-            <section className="section-padding bg-entro-gray-100 dark:bg-entro-charcoal">
+            <section className="section-padding bg-entro-deep-green-dark">
                 <div className="container-wide">
                     <div className="grid-2">
                         <InternalLinkPlaceholder
@@ -254,7 +249,7 @@ export default function FinTechPage() {
             </section>
 
             {/* CTA */}
-            <section className="section-padding">
+            <section className="section-padding bg-entro-deep-green">
                 <div className="container-wide">
                     <CTAPlaceholder
                         variant="presignup"
